@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Face & Hair Studio — AI Virtual Try-On</title>
+  <title>3D Face & Hair Studio v2.0 — AI Virtual Try-On</title>
   <style>
     :root {
       --bg: #0f1117;
-      --panel: #181b24;
+      --panel: #171a23;
+      --panel-soft: #11131a;
       --panel-border: #2a2f3d;
       --accent: #6366f1;
       --accent-hover: #4f46e5;
@@ -33,16 +34,24 @@
 
     /* Sidebar */
     .sidebar {
-      width: 360px;
+      width: 390px;
       background: var(--panel);
       border-right: 1px solid var(--panel-border);
       display: flex;
       flex-direction: column;
       height: 100vh;
       overflow-y: auto;
-      padding: 20px;
-      gap: 18px;
+      padding: 18px;
+      gap: 16px;
       z-index: 10;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: #2e3446;
+      border-radius: 3px;
     }
 
     .brand {
@@ -50,7 +59,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--panel-border);
-      padding-bottom: 14px;
+      padding-bottom: 12px;
     }
 
     .brand h1 {
@@ -66,22 +75,26 @@
       background: rgba(99, 102, 241, 0.18);
       color: #a5b4fc;
       border: 1px solid rgba(99, 102, 241, 0.35);
+      font-weight: 600;
     }
 
     .section-title {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
       margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     /* Upload Box */
     .upload-box {
       border: 2px dashed #374151;
       border-radius: 12px;
-      padding: 18px 14px;
+      padding: 14px 12px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -96,7 +109,7 @@
     .upload-box p {
       font-size: 13px;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       font-weight: 500;
     }
 
@@ -108,48 +121,69 @@
     .preview-row {
       display: none;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       margin-top: 10px;
-      background: #11131a;
+      background: var(--panel-soft);
       padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--panel-border);
     }
 
+    .preview-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
     .preview-row img {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 8px;
       object-fit: cover;
+      flex-shrink: 0;
     }
 
     .status-pill {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--success);
       font-weight: 500;
     }
 
-    /* Hair Grid */
+    .mini-btn {
+      background: #232838;
+      border: 1px solid var(--panel-border);
+      color: var(--text);
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Hair & Accessory Grid */
     .hair-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
 
     .hair-btn {
-      background: #11131a;
+      background: var(--panel-soft);
       border: 1px solid var(--panel-border);
       color: var(--text);
-      padding: 10px 10px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       text-align: left;
       transition: all 0.15s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .hair-btn:hover {
@@ -159,21 +193,54 @@
 
     .hair-btn.active {
       border-color: var(--accent);
-      background: rgba(99, 102, 241, 0.18);
+      background: rgba(99, 102, 241, 0.2);
       color: #fff;
+      font-weight: 600;
+    }
+
+    /* Pill Selector (Glasses & Lighting) */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--panel-soft);
+      border: 1px solid var(--panel-border);
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .pill-btn:hover {
+      color: var(--text);
+      border-color: #4b5563;
+    }
+
+    .pill-btn.active {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
     }
 
     /* Color Swatches */
     .color-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
 
     .swatch {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
@@ -190,30 +257,52 @@
     }
 
     input[type="color"] {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border: none;
       background: none;
       cursor: pointer;
+    }
+
+    .highlight-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel-soft);
+      border: 1px solid var(--panel-border);
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .highlight-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     /* Sliders */
     .control-group {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      background: var(--panel-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--panel-border);
     }
 
     .slider-item {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .slider-header {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
@@ -234,7 +323,7 @@
     }
 
     .btn {
-      padding: 9px 12px;
+      padding: 9px 10px;
       border-radius: 8px;
       border: 1px solid var(--panel-border);
       background: #222634;
@@ -264,11 +353,43 @@
       flex: 1;
       position: relative;
       background: radial-gradient(circle at center, #1e2333 0%, #0b0d13 100%);
+      transition: background 0.3s ease;
     }
 
     #canvas-container {
       width: 100%;
       height: 100%;
+    }
+
+    /* Floating Reference Card */
+    .ref-card {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 148px;
+      background: rgba(15, 17, 23, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 15;
+    }
+
+    .ref-card span {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .ref-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
     }
 
     .overlay-hint {
@@ -279,11 +400,12 @@
       background: rgba(15, 17, 23, 0.78);
       backdrop-filter: blur(8px);
       border: 1px solid var(--panel-border);
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       pointer-events: none;
+      white-space: nowrap;
     }
 
     .loader-overlay {
@@ -311,10 +433,11 @@
       to { transform: rotate(360deg); }
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       body { flex-direction: column; overflow-y: auto; height: auto; }
       .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--panel-border); }
-      .viewport { height: 65vh; }
+      .viewport { height: 68vh; min-height: 440px; }
+      .overlay-hint { font-size: 10.5px; padding: 6px 12px; }
     }
   </style>
 
@@ -332,7 +455,7 @@
   <aside class="sidebar">
     <div class="brand">
       <h1>3D Hair Studio</h1>
-      <span class="badge">MediaPipe + Three.js</span>
+      <span class="badge">v2.0 • AI 3D</span>
     </div>
 
     <!-- Step 1: Upload -->
@@ -344,31 +467,41 @@
         <input type="file" id="file-input" accept="image/*" hidden />
       </div>
       <div class="preview-row" id="preview-row">
-        <img id="thumb-img" alt="Preview" />
-        <div>
-          <div style="font-size:12.5px;font-weight:600;" id="file-name">face.jpg</div>
-          <div class="status-pill" id="ai-status">Đã dựng lưới 468 điểm 3D</div>
+        <div class="preview-left">
+          <img id="thumb-img" alt="Preview" />
+          <div>
+            <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:145px;" id="file-name">face.jpg</div>
+            <div class="status-pill" id="ai-status">Đã khớp 468 điểm 3D</div>
+          </div>
         </div>
+        <button class="mini-btn active" id="btn-toggle-ref">Ảnh gốc</button>
       </div>
     </div>
 
-    <!-- Step 2: Hairstyles -->
+    <!-- Step 2: 12 Hairstyles -->
     <div>
-      <div class="section-title">2. Chọn kiểu tóc 3D</div>
+      <div class="section-title">
+        <span>2. Kiểu tóc 3D (12 mẫu)</span>
+      </div>
       <div class="hair-grid" id="hair-grid">
         <button class="hair-btn active" data-style="sidepart">Side Part</button>
         <button class="hair-btn" data-style="layer">Layer Mái Rủ</button>
+        <button class="hair-btn" data-style="mohican">Mohican / Undercut</button>
+        <button class="hair-btn" data-style="mullet">Mullet Hiện Đại</button>
         <button class="hair-btn" data-style="bob">Tóc Bob Ngắn</button>
+        <button class="hair-btn" data-style="shoulder">Ngang Vai Cụp</button>
         <button class="hair-btn" data-style="longwave">Dài Uốn Sóng</button>
+        <button class="hair-btn" data-style="ponytail">Đuôi Ngựa Cao</button>
         <button class="hair-btn" data-style="bun">Tóc Búi Cao</button>
+        <button class="hair-btn" data-style="spacebuns">Tóc Búi Đôi</button>
         <button class="hair-btn" data-style="curly">Xoăn Bồng Bềnh</button>
         <button class="hair-btn" data-style="none">Không tóc (3D)</button>
       </div>
     </div>
 
-    <!-- Step 3: Hair Color -->
+    <!-- Step 3: Hair Color & Highlight -->
     <div>
-      <div class="section-title">3. Màu nhuộm tóc</div>
+      <div class="section-title">3. Màu nhuộm & Chất tóc</div>
       <div class="color-row" id="color-row">
         <button class="swatch active" style="background:#1c1917" data-color="#1c1917" title="Đen tự nhiên"></button>
         <button class="swatch" style="background:#4a2e1b" data-color="#4a2e1b" title="Nâu hạt dẻ"></button>
@@ -377,25 +510,67 @@
         <button class="swatch" style="background:#6d1d26" data-color="#6d1d26" title="Đỏ rượu vang"></button>
         <button class="swatch" style="background:#7b818a" data-color="#7b818a" title="Xám khói"></button>
         <button class="swatch" style="background:#29433a" data-color="#29433a" title="Xanh rêu"></button>
-        <input type="color" id="custom-color" value="#1c1917" title="Tự chọn màu" />
+        <button class="swatch" style="background:#3b306b" data-color="#3b306b" title="Tím than"></button>
+        <input type="color" id="custom-color" value="#1c1917" title="Tự chọn màu chính" />
+      </div>
+
+      <div class="highlight-bar">
+        <label class="highlight-left" style="cursor:pointer;">
+          <input type="checkbox" id="enable-highlight" />
+          <span>Nhuộm sợi Highlight</span>
+        </label>
+        <input type="color" id="highlight-color" value="#c8a97e" title="Chọn màu highlight" />
+      </div>
+
+      <div class="slider-item" style="margin-top:8px;">
+        <div class="slider-header"><span>Độ bóng mượt của tóc</span><span id="val-gloss">55%</span></div>
+        <input type="range" id="hair-gloss" min="0.1" max="0.9" step="0.05" value="0.55" />
       </div>
     </div>
 
-    <!-- Step 4: Fine-tune -->
+    <!-- Step 4: Glasses & Studio Lighting -->
     <div>
-      <div class="section-title">4. Tinh chỉnh khớp khuôn mặt</div>
+      <div class="section-title">4. Phụ kiện kính & Ánh sáng Studio</div>
+      <div class="pill-grid" id="glasses-grid" style="margin-bottom:8px;">
+        <button class="pill-btn active" data-glasses="none">Không kính</button>
+        <button class="pill-btn" data-glasses="round">Kính cận tròn</button>
+        <button class="pill-btn" data-glasses="wayfarer">Kính Wayfarer</button>
+        <button class="pill-btn" data-glasses="aviator">Kính phi công</button>
+      </div>
+      <div class="pill-grid" id="lighting-grid">
+        <button class="pill-btn active" data-light="studio">Ánh sáng Studio</button>
+        <button class="pill-btn" data-light="daylight">Ban ngày sáng</button>
+        <button class="pill-btn" data-light="sunset">Hoàng hôn ấm</button>
+        <button class="pill-btn" data-light="cyber">Đèn Neon Tím</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Fine-tune Position & Tilt -->
+    <div>
+      <div class="section-title">
+        <span>5. Tinh chỉnh vị trí & Góc nghiêng</span>
+        <button class="mini-btn" id="btn-reset-sliders">Mặc định</button>
+      </div>
       <div class="control-group">
         <div class="slider-item">
           <div class="slider-header"><span>Kích thước tóc</span><span id="val-scale">1.00</span></div>
-          <input type="range" id="hair-scale" min="0.82" max="1.25" step="0.01" value="1.00" />
+          <input type="range" id="hair-scale" min="0.80" max="1.28" step="0.01" value="1.00" />
         </div>
         <div class="slider-item">
           <div class="slider-header"><span>Độ cao tóc (Trục Y)</span><span id="val-y">0.00</span></div>
-          <input type="range" id="hair-y" min="-0.30" max="0.30" step="0.01" value="0.00" />
+          <input type="range" id="hair-y" min="-0.32" max="0.32" step="0.01" value="0.00" />
         </div>
         <div class="slider-item">
-          <div class="slider-header"><span>Độ tiến/lùi (Trục Z)</span><span id="val-z">0.00</span></div>
-          <input type="range" id="hair-z" min="-0.30" max="0.30" step="0.01" value="0.00" />
+          <div class="slider-header"><span>Tiến / Lùi tóc (Trục Z)</span><span id="val-z">0.00</span></div>
+          <input type="range" id="hair-z" min="-0.32" max="0.32" step="0.01" value="0.00" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-header"><span>Xoay trái / phải tóc</span><span id="val-rot-y">0°</span></div>
+          <input type="range" id="hair-rot-y" min="-30" max="30" step="1" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-header"><span>Nghiêng trước / sau tóc</span><span id="val-rot-x">0°</span></div>
+          <input type="range" id="hair-rot-x" min="-25" max="25" step="1" value="0" />
         </div>
         <div class="slider-item">
           <div class="slider-header"><span>Độ nổi khối khuôn mặt</span><span id="val-depth">1.00</span></div>
@@ -412,8 +587,15 @@
     </div>
   </aside>
 
-  <main class="viewport">
+  <main class="viewport" id="viewport">
     <div id="canvas-container"></div>
+
+    <!-- Floating Reference Photo -->
+    <div class="ref-card" id="ref-card">
+      <span>Ảnh chân dung gốc</span>
+      <img id="ref-card-img" alt="Original Reference" />
+    </div>
+
     <div class="overlay-hint">Kéo chuột trái để xoay 360° • Lăn chuột để phóng to/thu nhỏ • Chuột phải để di chuyển</div>
     <div class="loader-overlay" id="loader">
       <div class="spinner"></div>
@@ -430,13 +612,19 @@
     // --- State ---
     let faceLandmarker = null;
     let currentStyle = 'sidepart';
+    let currentGlasses = 'none';
     let currentHairColor = '#1c1917';
+    let currentHighlightColor = '#c8a97e';
+    let useHighlight = false;
     let isWireframe = false;
     let lastLandmarks = null;
     let lastImageElement = null;
+    let eyeBridgePos = new THREE.Vector3(0, 0.16, 0.46);
+    let eyeSpanScale = 1.0;
 
     // --- Three.js Setup ---
     const container = document.getElementById('canvas-container');
+    const viewportEl = document.getElementById('viewport');
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
@@ -474,7 +662,8 @@
     const baseHeadGroup = new THREE.Group();
     const faceMeshGroup = new THREE.Group();
     const hairGroup = new THREE.Group();
-    avatarGroup.add(baseHeadGroup, faceMeshGroup, hairGroup);
+    const glassesGroup = new THREE.Group();
+    avatarGroup.add(baseHeadGroup, faceMeshGroup, hairGroup, glassesGroup);
 
     // Materials
     const skinMaterial = new THREE.MeshStandardMaterial({
@@ -489,25 +678,33 @@
       metalness: 0.08
     });
 
+    const highlightMaterial = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(currentHighlightColor),
+      roughness: 0.42,
+      metalness: 0.1
+    });
+
+    function getStrandMaterial(index = 0) {
+      if (useHighlight && index % 3 === 1) return highlightMaterial;
+      return hairMaterial;
+    }
+
     // Build Base 3D Head (Cranium + Ears + Neck)
     function buildBaseHead() {
       baseHeadGroup.clear();
 
-      // Cranium
       const craniumGeo = new THREE.SphereGeometry(0.84, 48, 48);
       craniumGeo.scale(0.92, 1.14, 1.02);
       const cranium = new THREE.Mesh(craniumGeo, skinMaterial);
       cranium.position.set(0, 0.04, -0.26);
       baseHeadGroup.add(cranium);
 
-      // Jaw / Chin backing
       const jawGeo = new THREE.SphereGeometry(0.64, 36, 36);
       jawGeo.scale(0.86, 1.05, 0.9);
       const jaw = new THREE.Mesh(jawGeo, skinMaterial);
       jaw.position.set(0, -0.34, -0.15);
       baseHeadGroup.add(jaw);
 
-      // Ears
       const earGeo = new THREE.SphereGeometry(0.16, 20, 20);
       earGeo.scale(0.42, 1.15, 0.72);
       const leftEar = new THREE.Mesh(earGeo, skinMaterial);
@@ -519,14 +716,13 @@
       rightEar.rotation.y = 0.2;
       baseHeadGroup.add(leftEar, rightEar);
 
-      // Neck
       const neckGeo = new THREE.CylinderGeometry(0.36, 0.42, 0.85, 32);
       const neck = new THREE.Mesh(neckGeo, skinMaterial);
       neck.position.set(0, -1.08, -0.30);
       baseHeadGroup.add(neck);
     }
 
-    // Build Default Placeholder Face before user uploads
+    // Build Default Placeholder Face
     function buildPlaceholderFace() {
       faceMeshGroup.clear();
       const geo = new THREE.SphereGeometry(0.76, 40, 40, -Math.PI * 0.42, Math.PI * 0.84, Math.PI * 0.15, Math.PI * 0.72);
@@ -542,11 +738,10 @@
       faceMeshGroup.add(mesh);
     }
 
-    // --- Procedural 3D Hairstyles ---
-    function createStrand(points, radiusTop, radiusBottom) {
+    // --- Procedural 3D Hairstyles (12 Styles) ---
+    function createStrand(points, radiusTop, radiusBottom, mat = hairMaterial) {
       const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
       const tubeGeo = new THREE.TubeGeometry(curve, 24, radiusTop, 12, false);
-      // Taper tip
       const pos = tubeGeo.attributes.position;
       const v = new THREE.Vector3();
       for (let i = 0; i < pos.count; i++) {
@@ -558,23 +753,24 @@
         pos.setXYZ(i, v.x, v.y, v.z);
       }
       tubeGeo.computeVertexNormals();
-      return new THREE.Mesh(tubeGeo, hairMaterial);
+      return new THREE.Mesh(tubeGeo, mat);
+    }
+
+    function createBaseCap(phiLength = Math.PI * 0.62, scaleXYZ = [0.94, 1.13, 1.04]) {
+      const capGeo = new THREE.SphereGeometry(0.88, 48, 48, 0, Math.PI * 2, 0, phiLength);
+      capGeo.scale(...scaleXYZ);
+      const cap = new THREE.Mesh(capGeo, hairMaterial);
+      cap.position.set(0, 0.08, -0.27);
+      cap.rotation.x = -0.18;
+      return cap;
     }
 
     function buildHairStyle(style) {
       hairGroup.clear();
       if (style === 'none') return;
 
-      // Base scalp cap shared by most styles
-      const capGeo = new THREE.SphereGeometry(0.88, 48, 48, 0, Math.PI * 2, 0, Math.PI * 0.62);
-      capGeo.scale(0.94, 1.13, 1.04);
-      const cap = new THREE.Mesh(capGeo, hairMaterial);
-      cap.position.set(0, 0.08, -0.27);
-      cap.rotation.x = -0.18;
-
       if (style === 'sidepart') {
-        hairGroup.add(cap);
-        // Swept volume pompadour
+        hairGroup.add(createBaseCap());
         const topGeo = new THREE.SphereGeometry(0.56, 32, 32);
         topGeo.scale(1.25, 0.58, 1.35);
         const top = new THREE.Mesh(topGeo, hairMaterial);
@@ -582,38 +778,77 @@
         top.rotation.set(0.22, -0.15, -0.18);
         hairGroup.add(top);
 
-        // Side swept fringe locks
-        for (let i = 0; i < 7; i++) {
-          const t = i / 6;
+        for (let i = 0; i < 8; i++) {
+          const t = i / 7;
           hairGroup.add(createStrand([
             [-0.25 + t * 0.15, 0.92, 0.25],
             [0.12 + t * 0.12, 0.85 - t * 0.06, 0.52],
             [0.52 + t * 0.06, 0.62 - t * 0.12, 0.44]
-          ], 0.09, 0.02));
+          ], 0.088, 0.02, getStrandMaterial(i)));
         }
       }
 
       if (style === 'layer') {
-        hairGroup.add(cap);
-        // Korean textured bangs over forehead
-        for (let i = 0; i < 11; i++) {
-          const angle = -0.65 + (i / 10) * 1.3;
+        hairGroup.add(createBaseCap());
+        for (let i = 0; i < 12; i++) {
+          const angle = -0.68 + (i / 11) * 1.36;
           const x = Math.sin(angle) * 0.66;
           const z = Math.cos(angle) * 0.64;
           hairGroup.add(createStrand([
             [x * 0.4, 0.96, 0.05],
             [x * 0.92, 0.72, z * 0.95],
-            [x * 1.02, 0.40 + Math.abs(angle) * 0.08, z * 0.98]
-          ], 0.085, 0.015));
+            [x * 1.02, 0.38 + Math.abs(angle) * 0.08, z * 0.98]
+          ], 0.085, 0.015, getStrandMaterial(i)));
         }
-        // Sideburns
-        [-1, 1].forEach(dir => {
+        [-1, 1].forEach((dir, idx) => {
           hairGroup.add(createStrand([
             [dir * 0.72, 0.55, 0.05],
             [dir * 0.80, 0.18, 0.08],
             [dir * 0.76, -0.22, 0.06]
-          ], 0.09, 0.02));
+          ], 0.09, 0.02, getStrandMaterial(idx)));
         });
+      }
+
+      if (style === 'mohican') {
+        // Tight faded sides + central spiky crest
+        hairGroup.add(createBaseCap(Math.PI * 0.55, [0.91, 1.11, 1.00]));
+        for (let i = 0; i < 11; i++) {
+          const t = i / 10;
+          const zPos = 0.46 - t * 1.15;
+          const yBase = 0.76 + Math.sin(t * Math.PI) * 0.22;
+          const spread = (i % 2 === 0 ? 1 : -1) * 0.06;
+          hairGroup.add(createStrand([
+            [spread * 0.5, yBase - 0.08, zPos],
+            [spread, yBase + 0.18, zPos + 0.06],
+            [spread * 1.3, yBase + 0.34, zPos + 0.14]
+          ], 0.11, 0.018, getStrandMaterial(i)));
+        }
+      }
+
+      if (style === 'mullet') {
+        hairGroup.add(createBaseCap(Math.PI * 0.58, [0.93, 1.13, 1.03]));
+        // Choppy short front fringe
+        for (let i = 0; i < 9; i++) {
+          const angle = -0.58 + (i / 8) * 1.16;
+          const x = Math.sin(angle) * 0.64;
+          const z = Math.cos(angle) * 0.62;
+          hairGroup.add(createStrand([
+            [x * 0.45, 0.95, 0.08],
+            [x * 0.92, 0.75, z * 0.94],
+            [x * 0.98, 0.52, z * 0.96]
+          ], 0.082, 0.018, getStrandMaterial(i)));
+        }
+        // Long layered back tail
+        for (let i = 0; i < 13; i++) {
+          const angle = Math.PI * 1.12 + (i / 12) * Math.PI * 0.76;
+          const x = Math.cos(angle) * 0.76;
+          const z = Math.sin(angle) * 0.76 - 0.25;
+          hairGroup.add(createStrand([
+            [x * 0.65, 0.45, z * 0.75],
+            [x * 0.95, -0.25, z * 0.96],
+            [x * 1.02, -0.95, z * 1.04]
+          ], 0.115, 0.025, getStrandMaterial(i)));
+        }
       }
 
       if (style === 'bob') {
@@ -624,37 +859,71 @@
         bob.rotation.x = -0.12;
         hairGroup.add(bob);
 
-        // Straight bangs
         for (let i = 0; i < 9; i++) {
           const x = -0.52 + (i / 8) * 1.04;
           hairGroup.add(createStrand([
             [x * 0.5, 0.92, 0.18],
             [x * 0.95, 0.70, 0.56],
             [x, 0.46, 0.58]
-          ], 0.08, 0.03));
+          ], 0.08, 0.03, getStrandMaterial(i)));
+        }
+      }
+
+      if (style === 'shoulder') {
+        hairGroup.add(createBaseCap());
+        for (let i = 0; i < 16; i++) {
+          const angle = Math.PI * 0.24 + (i / 15) * Math.PI * 1.52;
+          const x = Math.cos(angle) * 0.84;
+          const z = Math.sin(angle) * 0.84 - 0.24;
+          hairGroup.add(createStrand([
+            [x * 0.52, 0.88, z * 0.52 - 0.08],
+            [x * 1.05, 0.15, z * 1.02],
+            [x * 0.92, -0.52, z * 0.92]
+          ], 0.125, 0.035, getStrandMaterial(i)));
         }
       }
 
       if (style === 'longwave') {
-        hairGroup.add(cap);
-        // Flowing wavy locks cascading over shoulders
-        for (let i = 0; i < 16; i++) {
-          const angle = Math.PI * 0.25 + (i / 15) * Math.PI * 1.5;
+        hairGroup.add(createBaseCap());
+        for (let i = 0; i < 18; i++) {
+          const angle = Math.PI * 0.24 + (i / 17) * Math.PI * 1.52;
           const x = Math.cos(angle) * 0.84;
           const z = Math.sin(angle) * 0.84 - 0.24;
-          const wave = (i % 2 === 0 ? 1 : -1) * 0.08;
+          const wave = (i % 2 === 0 ? 1 : -1) * 0.085;
           hairGroup.add(createStrand([
             [x * 0.55, 0.85, z * 0.55 - 0.1],
             [x * 1.05, 0.20, z * 1.02],
             [x * 1.12 + wave, -0.45, z * 0.98],
-            [x * 1.06 - wave, -1.15, z * 0.92]
-          ], 0.12, 0.035));
+            [x * 1.06 - wave, -1.18, z * 0.92]
+          ], 0.12, 0.035, getStrandMaterial(i)));
+        }
+      }
+
+      if (style === 'ponytail') {
+        hairGroup.add(createBaseCap(Math.PI * 0.64));
+        // Hair tie ring at back crown
+        const tieGeo = new THREE.TorusGeometry(0.16, 0.045, 16, 32);
+        const tie = new THREE.Mesh(tieGeo, highlightMaterial);
+        tie.position.set(0, 0.66, -1.04);
+        tie.rotation.x = 0.55;
+        hairGroup.add(tie);
+
+        // Flowing ponytail strands
+        for (let i = 0; i < 11; i++) {
+          const a = (i / 11) * Math.PI * 2;
+          const ox = Math.cos(a) * 0.09;
+          const oy = Math.sin(a) * 0.09;
+          hairGroup.add(createStrand([
+            [ox * 0.5, 0.66 + oy * 0.5, -1.02],
+            [ox * 1.8, 0.42 + oy * 1.5, -1.32],
+            [ox * 2.2, -0.25 + oy * 1.6, -1.38],
+            [ox * 1.6, -0.92 + oy * 1.2, -1.25]
+          ], 0.095, 0.025, getStrandMaterial(i)));
         }
       }
 
       if (style === 'bun') {
-        hairGroup.add(cap);
-        // High bun / top knot
+        hairGroup.add(createBaseCap());
         const bunGeo = new THREE.SphereGeometry(0.36, 32, 32);
         bunGeo.scale(1.05, 0.88, 1.05);
         const bun = new THREE.Mesh(bunGeo, hairMaterial);
@@ -662,37 +931,159 @@
         hairGroup.add(bun);
 
         const baseRingGeo = new THREE.TorusGeometry(0.24, 0.06, 16, 32);
-        const ring = new THREE.Mesh(baseRingGeo, hairMaterial);
+        const ring = new THREE.Mesh(baseRingGeo, useHighlight ? highlightMaterial : hairMaterial);
         ring.rotation.x = Math.PI / 2;
         ring.position.set(0, 0.92, -0.32);
         hairGroup.add(ring);
       }
 
+      if (style === 'spacebuns') {
+        hairGroup.add(createBaseCap());
+        [-1, 1].forEach((dir, idx) => {
+          const bunGeo = new THREE.SphereGeometry(0.28, 28, 28);
+          bunGeo.scale(1.0, 0.92, 1.0);
+          const bun = new THREE.Mesh(bunGeo, hairMaterial);
+          bun.position.set(dir * 0.56, 0.96, -0.18);
+          hairGroup.add(bun);
+
+          const ringGeo = new THREE.TorusGeometry(0.18, 0.045, 14, 28);
+          const ring = new THREE.Mesh(ringGeo, useHighlight ? highlightMaterial : hairMaterial);
+          ring.position.set(dir * 0.48, 0.82, -0.18);
+          ring.rotation.set(Math.PI / 2, 0, dir * 0.45);
+          hairGroup.add(ring);
+
+          // Wispy face-framing tendrils
+          hairGroup.add(createStrand([
+            [dir * 0.62, 0.58, 0.25],
+            [dir * 0.72, 0.22, 0.34],
+            [dir * 0.66, -0.16, 0.32]
+          ], 0.055, 0.015, getStrandMaterial(idx + 1)));
+        });
+      }
+
       if (style === 'curly') {
-        hairGroup.add(cap);
-        // Volume curls halo
+        hairGroup.add(createBaseCap());
         const curlGeo = new THREE.SphereGeometry(0.21, 18, 18);
-        for (let i = 0; i < 42; i++) {
-          const phi = Math.acos(1 - 1.35 * ((i + 0.5) / 42));
+        for (let i = 0; i < 46; i++) {
+          const phi = Math.acos(1 - 1.35 * ((i + 0.5) / 46));
           const theta = Math.PI * (1 + Math.sqrt(5)) * i;
           const r = 0.88;
           const x = r * Math.sin(phi) * Math.cos(theta) * 0.98;
           const y = r * Math.cos(phi) * 1.12 + 0.12;
           const z = r * Math.sin(phi) * Math.sin(theta) * 1.02 - 0.24;
-          if (z > 0.35 && y < 0.45) continue; // Keep face clear
-          const curl = new THREE.Mesh(curlGeo, hairMaterial);
+          if (z > 0.35 && y < 0.45) continue;
+          const curl = new THREE.Mesh(curlGeo, getStrandMaterial(i));
           curl.position.set(x, y, z);
           hairGroup.add(curl);
         }
       }
 
-      updateHairWireframe();
+      updateWireframeState();
     }
 
-    function updateHairWireframe() {
+    // --- Procedural 3D Glasses (Auto-aligned to Eye Bridge) ---
+    function buildGlasses(type) {
+      glassesGroup.clear();
+      if (type === 'none') return;
+
+      const metalMat = new THREE.MeshStandardMaterial({
+        color: type === 'aviator' ? 0xd4af37 : 0x22252d,
+        metalness: 0.75,
+        roughness: 0.25,
+        wireframe: isWireframe
+      });
+
+      const acetateMat = new THREE.MeshStandardMaterial({
+        color: 0x18181b,
+        metalness: 0.1,
+        roughness: 0.35,
+        wireframe: isWireframe
+      });
+
+      const lensMat = new THREE.MeshPhysicalMaterial({
+        color: type === 'round' ? 0xe0f2fe : 0x111827,
+        transparent: true,
+        opacity: type === 'round' ? 0.18 : 0.62,
+        roughness: 0.1,
+        metalness: 0.1,
+        wireframe: isWireframe
+      });
+
+      const frameGroup = new THREE.Group();
+
+      if (type === 'round') {
+        [-0.27, 0.27].forEach(x => {
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.016, 14, 36), metalMat);
+          rim.position.set(x, 0, 0.04);
+          const lens = new THREE.Mesh(new THREE.CircleGeometry(0.185, 32), lensMat);
+          lens.position.set(x, 0, 0.04);
+          frameGroup.add(rim, lens);
+        });
+        const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.16, 12), metalMat);
+        bridge.rotation.z = Math.PI / 2;
+        bridge.position.set(0, 0.02, 0.05);
+        frameGroup.add(bridge);
+      }
+
+      if (type === 'wayfarer') {
+        [-0.28, 0.28].forEach(x => {
+          const topBar = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.045, 0.035), acetateMat);
+          topBar.position.set(x, 0.13, 0.04);
+          const botBar = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.035, 0.035), acetateMat);
+          botBar.position.set(x, -0.12, 0.04);
+          const leftBar = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.26, 0.035), acetateMat);
+          leftBar.position.set(x - 0.18, 0.005, 0.04);
+          const rightBar = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.26, 0.035), acetateMat);
+          rightBar.position.set(x + 0.18, 0.005, 0.04);
+          const lens = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.23), lensMat);
+          lens.position.set(x, 0.005, 0.04);
+          frameGroup.add(topBar, botBar, leftBar, rightBar, lens);
+        });
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.035), acetateMat);
+        bridge.position.set(0, 0.09, 0.05);
+        frameGroup.add(bridge);
+      }
+
+      if (type === 'aviator') {
+        [-0.28, 0.28].forEach(x => {
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.014, 14, 36), metalMat);
+          rim.scale.set(1.08, 0.92, 1);
+          rim.position.set(x, -0.02, 0.04);
+          const lens = new THREE.Mesh(new THREE.CircleGeometry(0.205, 32), lensMat);
+          lens.scale.set(1.08, 0.92, 1);
+          lens.position.set(x, -0.02, 0.04);
+          frameGroup.add(rim, lens);
+        });
+        const topBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.22, 12), metalMat);
+        topBridge.rotation.z = Math.PI / 2;
+        topBridge.position.set(0, 0.13, 0.05);
+
+        const noseBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.14, 12), metalMat);
+        noseBridge.rotation.z = Math.PI / 2;
+        noseBridge.position.set(0, 0.04, 0.055);
+        frameGroup.add(topBridge, noseBridge);
+      }
+
+      // Temple arms extending back toward ears
+      [-0.48, 0.48].forEach(x => {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.022, 0.72), type === 'wayfarer' ? acetateMat : metalMat);
+        arm.position.set(x, 0.05, -0.32);
+        frameGroup.add(arm);
+      });
+
+      frameGroup.position.copy(eyeBridgePos);
+      frameGroup.scale.setScalar(eyeSpanScale);
+      glassesGroup.add(frameGroup);
+    }
+
+    function updateWireframeState() {
       hairMaterial.wireframe = isWireframe;
+      highlightMaterial.wireframe = isWireframe;
       skinMaterial.wireframe = isWireframe;
       faceMeshGroup.traverse(obj => {
+        if (obj.isMesh && obj.material) obj.material.wireframe = isWireframe;
+      });
+      glassesGroup.traverse(obj => {
         if (obj.isMesh && obj.material) obj.material.wireframe = isWireframe;
       });
     }
@@ -705,7 +1096,6 @@
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0);
 
-      // Cheek & forehead landmark indices in MediaPipe FaceMesh
       const sampleIndices = [118, 347, 151, 199, 50, 280];
       let r = 0, g = 0, b = 0, count = 0;
 
@@ -732,7 +1122,6 @@
 
       const depthFactor = parseFloat(document.getElementById('face-depth').value);
 
-      // Compute bounding box of face landmarks to normalize scale
       let minX = 1, maxX = 0, minY = 1, maxY = 0;
       for (const lm of landmarks) {
         if (lm.x < minX) minX = lm.x;
@@ -745,8 +1134,6 @@
       const centerY = (minY + maxY) * 0.5;
       const spanX = Math.max(0.01, maxX - minX);
       const spanY = Math.max(0.01, maxY - minY);
-
-      // Nose bridge / tip reference (landmark 1 is nose tip, 168 is between eyes)
       const refZ = landmarks[168] ? landmarks[168].z : 0;
 
       const points2D = [];
@@ -756,26 +1143,37 @@
       const targetWidth = 1.44;
       const targetHeight = 1.78;
 
-      for (let i = 0; i < 468; i++) {
-        const lm = landmarks[i];
-        points2D.push([lm.x, lm.y]);
-
+      const mapLandmarkTo3D = (lm) => {
         const nx = (lm.x - centerX) / spanX;
         const ny = (lm.y - centerY) / spanY;
-
-        // Cylindrical wrap near edges so face blends smoothly into cranium
         const radial = Math.min(1, Math.hypot(nx * 1.85, ny * 1.65));
         const wrapBack = Math.pow(radial, 2.3) * 0.34;
 
         const px = nx * targetWidth;
         const py = -ny * targetHeight - 0.04;
         const pz = (-(lm.z - refZ) * 2.5 * depthFactor) + 0.44 - wrapBack;
+        return new THREE.Vector3(px, py, pz);
+      };
 
-        positions.push(px, py, pz);
+      for (let i = 0; i < 468; i++) {
+        const lm = landmarks[i];
+        points2D.push([lm.x, lm.y]);
+        const pos3D = mapLandmarkTo3D(lm);
+        positions.push(pos3D.x, pos3D.y, pos3D.z);
         uvs.push(lm.x, 1.0 - lm.y);
       }
 
-      // Delaunay Triangulation
+      // Compute exact eye-bridge anchor for 3D glasses
+      if (landmarks[168] && landmarks[33] && landmarks[263]) {
+        const bridge3D = mapLandmarkTo3D(landmarks[168]);
+        const leftEye3D = mapLandmarkTo3D(landmarks[33]);
+        const rightEye3D = mapLandmarkTo3D(landmarks[263]);
+        eyeBridgePos.set(bridge3D.x, bridge3D.y, bridge3D.z + 0.03);
+        const eyeDist = leftEye3D.distanceTo(rightEye3D);
+        eyeSpanScale = THREE.MathUtils.clamp(eyeDist / 0.88, 0.82, 1.28);
+        buildGlasses(currentGlasses);
+      }
+
       const delaunay = Delaunator.from(points2D);
       const rawTriangles = delaunay.triangles;
       const indices = [];
@@ -785,7 +1183,6 @@
         const b = rawTriangles[i + 1];
         const c = rawTriangles[i + 2];
 
-        // Filter out overly stretched edge triangles
         const d1 = Math.hypot(points2D[a][0] - points2D[b][0], points2D[a][1] - points2D[b][1]);
         const d2 = Math.hypot(points2D[b][0] - points2D[c][0], points2D[b][1] - points2D[c][1]);
         const d3 = Math.hypot(points2D[c][0] - points2D[a][0], points2D[c][1] - points2D[a][1]);
@@ -838,7 +1235,7 @@
         });
       } catch (err) {
         console.error(err);
-        alert('Không thể tải mô hình MediaPipe. Hãy đảm bảo bạn mở web qua máy chủ (Netlify, GitHub Pages hoặc localhost) và có kết nối Internet.');
+        alert('Không thể tải mô hình MediaPipe. Hãy đảm bảo bạn mở web qua máy chủ và có kết nối Internet.');
       } finally {
         loader.style.display = 'none';
       }
@@ -871,8 +1268,10 @@
 
         document.getElementById('preview-row').style.display = 'flex';
         document.getElementById('thumb-img').src = url;
-        document.getElementById('file-name').textContent = file.name.slice(0, 22);
-        document.getElementById('ai-status').textContent = 'Đã khớp 468 điểm mốc 3D';
+        document.getElementById('ref-card-img').src = url;
+        document.getElementById('ref-card').style.display = 'flex';
+        document.getElementById('btn-toggle-ref').classList.add('active');
+        document.getElementById('file-name').textContent = file.name;
 
         sampleSkinColor(img, lastLandmarks);
         buildReconstructedFace(img, lastLandmarks);
@@ -898,6 +1297,14 @@
       processUploadedFile(e.dataTransfer.files[0]);
     });
 
+    // Reference Card Toggle
+    document.getElementById('btn-toggle-ref').addEventListener('click', e => {
+      const refCard = document.getElementById('ref-card');
+      const isVisible = refCard.style.display === 'flex';
+      refCard.style.display = isVisible ? 'none' : 'flex';
+      e.target.classList.toggle('active', !isVisible);
+    });
+
     // Hairstyle buttons
     document.querySelectorAll('.hair-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -908,7 +1315,60 @@
       });
     });
 
-    // Color swatches
+    // Glasses buttons
+    document.querySelectorAll('#glasses-grid .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#glasses-grid .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGlasses = btn.dataset.glasses;
+        buildGlasses(currentGlasses);
+      });
+    });
+
+    // Studio Lighting presets
+    document.querySelectorAll('#lighting-grid .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#lighting-grid .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.light;
+
+        if (mode === 'studio') {
+          viewportEl.style.background = 'radial-gradient(circle at center, #1e2333 0%, #0b0d13 100%)';
+          ambientLight.color.set(0xffffff);
+          ambientLight.intensity = 1.35;
+          keyLight.color.set(0xfff8f0);
+          keyLight.intensity = 1.1;
+          rimLight.color.set(0xc7d2fe);
+          rimLight.intensity = 0.65;
+        } else if (mode === 'daylight') {
+          viewportEl.style.background = 'radial-gradient(circle at center, #e2e8f0 0%, #94a3b8 100%)';
+          ambientLight.color.set(0xffffff);
+          ambientLight.intensity = 1.65;
+          keyLight.color.set(0xffffff);
+          keyLight.intensity = 1.25;
+          rimLight.color.set(0xbae6fd);
+          rimLight.intensity = 0.5;
+        } else if (mode === 'sunset') {
+          viewportEl.style.background = 'radial-gradient(circle at center, #3b1d2a 0%, #110b14 100%)';
+          ambientLight.color.set(0xffedd5);
+          ambientLight.intensity = 1.25;
+          keyLight.color.set(0xfb923c);
+          keyLight.intensity = 1.45;
+          rimLight.color.set(0xf43f5e);
+          rimLight.intensity = 0.85;
+        } else if (mode === 'cyber') {
+          viewportEl.style.background = 'radial-gradient(circle at center, #1e1b4b 0%, #090a12 100%)';
+          ambientLight.color.set(0xe0e7ff);
+          ambientLight.intensity = 1.2;
+          keyLight.color.set(0x38bdf8);
+          keyLight.intensity = 1.35;
+          rimLight.color.set(0xe879f9);
+          rimLight.intensity = 1.2;
+        }
+      });
+    });
+
+    // Color swatches & Highlight
     document.querySelectorAll('.swatch').forEach(sw => {
       sw.addEventListener('click', () => {
         document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
@@ -924,22 +1384,54 @@
       hairMaterial.color.set(currentHairColor);
     });
 
-    // Sliders
+    document.getElementById('enable-highlight').addEventListener('change', e => {
+      useHighlight = e.target.checked;
+      buildHairStyle(currentStyle);
+    });
+
+    document.getElementById('highlight-color').addEventListener('input', e => {
+      currentHighlightColor = e.target.value;
+      highlightMaterial.color.set(currentHighlightColor);
+    });
+
+    document.getElementById('hair-gloss').addEventListener('input', e => {
+      const gloss = parseFloat(e.target.value);
+      document.getElementById('val-gloss').textContent = Math.round(gloss * 100) + '%';
+      const roughness = 1.0 - gloss * 0.78;
+      hairMaterial.roughness = roughness;
+      highlightMaterial.roughness = roughness;
+    });
+
+    // Transform Sliders
     function syncTransformSliders() {
       const s = parseFloat(document.getElementById('hair-scale').value);
       const y = parseFloat(document.getElementById('hair-y').value);
       const z = parseFloat(document.getElementById('hair-z').value);
+      const rotY = parseFloat(document.getElementById('hair-rot-y').value);
+      const rotX = parseFloat(document.getElementById('hair-rot-x').value);
 
       document.getElementById('val-scale').textContent = s.toFixed(2);
       document.getElementById('val-y').textContent = y.toFixed(2);
       document.getElementById('val-z').textContent = z.toFixed(2);
+      document.getElementById('val-rot-y').textContent = rotY + '°';
+      document.getElementById('val-rot-x').textContent = rotX + '°';
 
       hairGroup.scale.set(s, s, s);
       hairGroup.position.set(0, y, z);
+      hairGroup.rotation.set(THREE.MathUtils.degToRad(rotX), THREE.MathUtils.degToRad(rotY), 0);
     }
 
-    ['hair-scale', 'hair-y', 'hair-z'].forEach(id => {
+    ['hair-scale', 'hair-y', 'hair-z', 'hair-rot-y', 'hair-rot-x'].forEach(id => {
       document.getElementById(id).addEventListener('input', syncTransformSliders);
+    });
+
+    document.getElementById('btn-reset-sliders').addEventListener('click', () => {
+      document.getElementById('hair-scale').value = 1.00;
+      document.getElementById('hair-y').value = 0.00;
+      document.getElementById('hair-z').value = 0.00;
+      document.getElementById('hair-rot-y').value = 0;
+      document.getElementById('hair-rot-x').value = 0;
+      syncTransformSliders();
     });
 
     document.getElementById('face-depth').addEventListener('input', e => {
@@ -949,11 +1441,11 @@
       }
     });
 
-    // Action buttons
+    // Bottom Action Buttons
     document.getElementById('btn-wireframe').addEventListener('click', e => {
       isWireframe = !isWireframe;
       e.target.textContent = isWireframe ? 'Tắt lưới 3D' : 'Hiện lưới 3D';
-      updateHairWireframe();
+      updateWireframeState();
     });
 
     document.getElementById('btn-rotate').addEventListener('click', e => {
@@ -971,12 +1463,12 @@
     document.getElementById('btn-shot').addEventListener('click', () => {
       renderer.render(scene, camera);
       const link = document.createElement('a');
-      link.download = '3d-hair-tryon.png';
+      link.download = '3d-hair-studio-v2.png';
       link.href = renderer.domElement.toDataURL('image/png');
       link.click();
     });
 
-    // Resize handler
+    // Resize Handler
     window.addEventListener('resize', () => {
       camera.aspect = container.clientWidth / container.clientHeight;
       camera.updateProjectionMatrix();
