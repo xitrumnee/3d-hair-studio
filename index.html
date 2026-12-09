@@ -3,126 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATELIER HAIR — Tư Vấn Dáng Mặt & Thử Tóc Thực Tế</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Hair Studio 2D — Thử Kiểu Tóc Trên Trình Duyệt</title>
   <style>
     :root {
-      --bg: #f6f5f1;
-      --surface: #ffffff;
-      --surface-muted: #efede7;
-      --ink: #161615;
-      --ink-secondary: #5c5b57;
-      --ink-tertiary: #8c8a84;
-      --border: #e3e0d8;
-      --border-strong: #cbc7bc;
-      --accent: #231f1d;
-      --accent-warm: #7c4d34;
-      --accent-soft: #f2ebe6;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --bg: #111317;
+      --surface: #181b21;
+      --surface-2: #222630;
+      --text: #f3f5f8;
+      --muted: #a0a8b6;
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #4f7cff;
+      --ok: #34d399;
+      --r: 12px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       background: var(--bg);
-      color: var(--ink);
-      height: 100vh;
-      overflow: hidden;
+      color: var(--text);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Top Minimal Header */
-    .topbar {
-      height: 56px;
+    header {
+      padding: 12px 16px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-shrink: 0;
-      z-index: 20;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
+      font-size: 16px;
+      font-weight: 700;
     }
 
-    .brand-title {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .brand-sub {
+    .brand span {
       font-size: 12px;
-      color: var(--ink-tertiary);
       font-weight: 500;
+      color: var(--muted);
+      margin-left: 6px;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-switch button.active {
+      background: var(--accent);
+      color: #fff;
     }
 
     .btn {
-      height: 36px;
+      min-height: 38px;
       padding: 0 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 12.5px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background 0.15s, border-color 0.15s;
-      text-decoration: none;
     }
 
-    .btn:hover {
-      background: var(--surface-muted);
-      border-color: #b5b0a4;
+    .btn:hover:not(:disabled) {
+      background: #2c313e;
     }
 
-    .btn-dark {
+    .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-dark:hover {
-      background: #35302d;
-      border-color: #35302d;
-    }
-
-    .btn-warm {
-      background: var(--accent-warm);
-      border-color: var(--accent-warm);
-      color: #ffffff;
-    }
-
-    .btn-warm:hover {
-      background: #673e29;
-      border-color: #673e29;
+      color: #fff;
     }
 
     .btn:disabled {
@@ -130,533 +110,189 @@
       cursor: not-allowed;
     }
 
-    /* Main Workspace Layout */
-    .workspace {
+    .layout {
       flex: 1;
-      display: flex;
-      height: calc(100vh - 56px);
-      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
     }
 
-    /* Center Canvas Stage */
-    .stage-area {
-      flex: 1;
-      position: relative;
+    .stage-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: var(--bg);
-      overflow: hidden;
+      gap: 12px;
+      min-height: 420px;
     }
 
-    .stage-toolbar {
-      position: absolute;
-      top: 16px;
-      left: 24px;
-      right: 24px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 12;
+    .placeholder {
+      text-align: center;
+      max-width: 380px;
+      padding: 20px 10px;
     }
 
-    .stage-toolbar > * {
-      pointer-events: auto;
+    .placeholder h1 {
+      font-size: 19px;
+      margin-bottom: 8px;
     }
 
-    .status-chip {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      color: var(--ink-secondary);
+    .placeholder p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
       display: flex;
-      align-items: center;
       gap: 8px;
-    }
-
-    .status-chip strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .photo-frame {
-      position: relative;
-      display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 12px 36px rgba(22, 22, 21, 0.06);
-      overflow: hidden;
-      max-width: 100%;
-      max-height: calc(100vh - 128px);
+      width: 100%;
     }
 
-    canvas#output-canvas {
+    video#video {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 10px;
+      display: none;
+      transform: scaleX(-1);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      display: none;
+      max-width: 100%;
+    }
+
+    canvas#canvas {
       display: block;
       max-width: 100%;
-      max-height: calc(100vh - 130px);
+      max-height: 65vh;
       width: auto;
       height: auto;
-      user-select: none;
-      cursor: grab;
+      border-radius: 10px;
+      touch-action: none;
     }
 
-    canvas#output-canvas:active {
-      cursor: grabbing;
-    }
-
-    /* Interactive Split Line Directly on Photo */
-    .split-divider {
+    .split-line {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 2px;
-      background: #ffffff;
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+      background: #fff;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
       cursor: ew-resize;
       display: none;
-      z-index: 10;
     }
 
-    .split-handle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink);
-      user-select: none;
-    }
-
-    .split-tag {
-      position: absolute;
-      top: 12px;
-      background: rgba(22, 22, 21, 0.72);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border-radius: 4px;
-      pointer-events: none;
-      display: none;
-    }
-
-    /* Empty Onboarding Card */
-    .onboarding-box {
-      max-width: 440px;
-      padding: 44px 36px;
-      text-align: center;
-    }
-
-    .onboarding-box h2 {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 26px;
-      font-weight: 500;
-      line-height: 1.25;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .onboarding-box p {
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--ink-secondary);
-      margin-bottom: 24px;
-    }
-
-    .onboarding-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* Camera Stage */
-    .camera-box {
-      display: none;
-      flex-direction: column;
-      background: #141413;
-    }
-
-    .video-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    video#camera-video {
-      display: block;
-      max-width: 100%;
-      max-height: calc(100vh - 190px);
-      transform: scaleX(-1);
-    }
-
-    .oval-guide {
-      position: absolute;
-      width: 215px;
-      height: 285px;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      border-radius: 50%;
-      box-shadow: 0 0 0 9999px rgba(20, 20, 19, 0.48);
-      pointer-events: none;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 14px;
-    }
-
-    .oval-guide span {
-      background: rgba(20, 20, 19, 0.8);
-      color: #ffffff;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .countdown-num {
-      position: absolute;
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 72px;
-      color: #ffffff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-      display: none;
-    }
-
-    .camera-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-
-    .stage-caption {
-      position: absolute;
-      bottom: 14px;
-      font-size: 11.5px;
-      color: var(--ink-tertiary);
-    }
-
-    /* Right Inspector Sidebar */
-    .inspector {
-      width: 390px;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      flex-shrink: 0;
-    }
-
-    .tab-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .tab-btn {
-      height: 44px;
-      border: none;
-      background: transparent;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-tertiary);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
-    }
-
-    .tab-btn:hover {
-      color: var(--ink);
-    }
-
-    .tab-btn.active {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-    }
-
-    .inspector-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .inspector-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-    .inspector-scroll::-webkit-scrollbar-thumb {
-      background: #d8d4ca;
-      border-radius: 3px;
-    }
-
-    .tab-pane {
-      display: none;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .tab-pane.active {
-      display: flex;
-    }
-
-    .block-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-tertiary);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Gender Segmented Control */
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface-muted);
-      padding: 3px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-    }
-
-    .seg-opt {
-      height: 30px;
-      border: none;
-      background: transparent;
-      border-radius: 4px;
+    .privacy-note {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
+      color: var(--ok);
+      text-align: center;
+      line-height: 1.4;
     }
 
-    .seg-opt.active {
+    .controls-panel {
       background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Architectural Face Diagnosis Card */
-    .diagnosis-card {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .block-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .face-box {
+      display: none;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: 10px;
+      padding: 10px;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .diagnosis-top {
+    .face-top {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
 
-    .diagnosis-kicker {
-      font-size: 11px;
-      color: var(--accent-warm);
-      font-weight: 600;
-    }
-
-    .diagnosis-name {
-      font-family: "Newsreader", Georgia, serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-top: 2px;
-    }
-
-    .ratio-table {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 9px 8px;
-      background: var(--surface);
+    select {
+      background: var(--surface-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+    }
+
+    .hair-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .hair-item {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
       text-align: center;
     }
 
-    .ratio-cell span {
-      display: block;
-      font-size: 10px;
-      color: var(--ink-tertiary);
+    .hair-item.active {
+      border-color: var(--accent);
+      background: rgba(79, 124, 255, 0.12);
     }
 
-    .ratio-cell strong {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 2px;
+    .hair-item img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
     }
 
-    .diagnosis-text {
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--ink-secondary);
-    }
-
-    /* Real Photo Hair Lookbook Grid */
-    .lookbook-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .hair-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.15s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .hair-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .hair-card.active {
-      border-color: var(--ink);
-      box-shadow: 0 4px 12px rgba(22, 22, 21, 0.08);
-    }
-
-    .hair-card-img {
-      width: 100%;
-      aspect-ratio: 3 / 3.4;
-      background: var(--surface-muted);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hair-card-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hair-card-tag {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink);
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 4px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .hair-card-meta {
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      flex: 1;
-    }
-
-    .hair-card-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .hair-card-sub {
+    .hair-item span {
       font-size: 11px;
-      color: var(--ink-secondary);
-      line-height: 1.35;
+      line-height: 1.25;
     }
 
-    .hair-card-link {
-      margin-top: 4px;
-      font-size: 11px;
-      color: var(--accent-warm);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .hair-card-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Google Paste Dropzone */
-    .paste-card {
-      background: var(--bg);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 12px;
+    .colors {
       display: flex;
-      flex-direction: column;
       gap: 8px;
-    }
-
-    .paste-card p {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-    }
-
-    .paste-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    /* Fine-Tune Controls */
-    .control-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .swatch-row {
-      display: flex;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .swatch {
+    .col-dot {
       width: 24px;
       height: 24px;
       border-radius: 50%;
@@ -664,581 +300,261 @@
       cursor: pointer;
     }
 
-    .swatch.active {
-      border-color: var(--surface);
-      box-shadow: 0 0 0 1.5px var(--ink);
+    .col-dot.active {
+      border-color: #fff;
+      box-shadow: 0 0 0 1.5px var(--accent);
+    }
+
+    .advanced-only {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    body.mode-advanced .advanced-only {
+      display: flex;
     }
 
     .slider-row {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
-    .slider-top {
+    .slider-row label {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--ink-secondary);
+      font-size: 12px;
+      color: var(--muted);
     }
 
     input[type="range"] {
       width: 100%;
-      accent-color: var(--ink);
-      cursor: pointer;
+      accent-color: var(--accent);
     }
 
-    .mini-btn {
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 5px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
+    .status-bar {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
     }
 
-    .mini-btn:hover {
-      background: var(--surface-muted);
-    }
-
-    .mini-btn.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    /* Studio Comparison Sheet Overlay */
-    .sheet-modal {
-      display: none;
-      position: absolute;
-      inset: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-      z-index: 30;
-      flex-direction: column;
-      padding: 20px;
-      gap: 16px;
-      overflow-y: auto;
-    }
-
-    .sheet-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
-
-    .sheet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-
-    .sheet-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .sheet-card img {
-      width: 100%;
-      aspect-ratio: 3 / 3.4;
-      object-fit: cover;
-    }
-
-    .sheet-card-body {
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    /* Loading Overlay */
-    .loading-veil {
-      position: absolute;
-      inset: 0;
-      background: rgba(246, 245, 241, 0.88);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 12px;
-      z-index: 40;
-    }
-
-    .spinner {
-      width: 28px;
-      height: 28px;
-      border: 2.5px solid var(--border-strong);
-      border-top-color: var(--ink);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @media (max-width: 900px) {
-      body { height: auto; overflow-y: auto; }
-      .workspace { flex-direction: column; height: auto; }
-      .inspector { width: 100%; border-left: none; border-top: 1px solid var(--border); }
-      .stage-area { min-height: 58vh; }
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 10px;
+      }
+      .stage-panel {
+        min-height: 320px;
+      }
+      canvas#canvas {
+        max-height: 52vh;
+      }
+      .hair-list {
+        grid-template-columns: repeat(4, 1fr);
+        max-height: 210px;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- Minimalist Top Navigation -->
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-title">Atelier Coiffure</span>
-      <span class="brand-sub">Phân tích tỷ lệ khuôn mặt & Thử tóc thực tế</span>
-    </div>
-    <div class="topbar-actions">
-      <button class="btn" id="nav-camera">Mở Camera</button>
-      <button class="btn" id="nav-upload">Tải ảnh lên</button>
-      <input type="file" id="file-input" accept="image/*" hidden />
-      <button class="btn btn-dark" id="nav-export" disabled>Lưu ảnh kết quả</button>
+  <header>
+    <div class="brand">Hair Studio 2D<span>Ghép tóc 2D trực tiếp</span></div>
+    <div class="mode-switch" role="tablist">
+      <button type="button" id="tab-simple" class="active">Đơn giản</button>
+      <button type="button" id="tab-advanced">Nâng cao</button>
     </div>
   </header>
 
-  <div class="workspace">
-    <!-- Center Portrait Stage -->
-    <main class="stage-area" id="stage-area">
-      <div class="stage-toolbar" id="stage-toolbar">
-        <div class="status-chip">
-          <span>Kiểu đang thử:</span>
-          <strong id="active-style-name">Ảnh gốc</strong>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" id="btn-hold-orig" style="height:32px;font-size:12px;">Giữ xem ảnh gốc</button>
-          <button class="btn" id="btn-open-sheet" style="height:32px;font-size:12px;">Xem bảng so sánh</button>
+  <main class="layout">
+    <section class="stage-panel">
+      <div class="placeholder" id="placeholder">
+        <h1>Chụp hoặc tải ảnh để thử kiểu tóc</h1>
+        <p>Chưa có ảnh nào được phân tích. Hãy mở camera hoặc chọn ảnh chân dung rõ mặt.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-open-cam">Mở Camera</button>
+          <button type="button" class="btn" id="btn-pick-file">Chọn ảnh từ máy</button>
         </div>
       </div>
 
-      <div class="photo-frame" id="photo-frame">
-        <!-- Empty Onboarding -->
-        <div class="onboarding-box" id="onboarding-box">
-          <h2>Thử kiểu tóc phù hợp trên chính khuôn mặt của bạn</h2>
-          <p>Chụp ảnh chính diện bằng Camera hoặc tải ảnh chân dung lên. Hệ thống sẽ đo tỷ lệ trán – gò má – xương hàm để xác định dáng mặt và tự động ghép sẵn các mẫu tóc người thật phù hợp.</p>
-          <div class="onboarding-actions">
-            <button class="btn btn-warm" id="hero-camera">Chụp bằng Camera</button>
-            <button class="btn" id="hero-upload">Chọn ảnh từ máy</button>
-          </div>
-        </div>
-
-        <!-- Live Camera View -->
-        <div class="camera-box" id="camera-box">
-          <div class="video-wrap">
-            <video id="camera-video" autoplay playsinline muted></video>
-            <div class="oval-guide"><span>Đặt khuôn mặt thẳng vào khung</span></div>
-            <div class="countdown-num" id="countdown-num">3</div>
-          </div>
-          <div class="camera-bar">
-            <button class="btn btn-warm" id="btn-snap-now">Chụp ảnh</button>
-            <button class="btn" id="btn-snap-3s">Hẹn giờ 3s</button>
-            <button class="btn" id="btn-mirror-cam">Lật gương</button>
-            <button class="btn" id="btn-switch-cam">Đổi Camera</button>
-            <button class="btn" id="btn-close-cam">Hủy</button>
-          </div>
-        </div>
-
-        <!-- Main Composite Result Canvas -->
-        <canvas id="output-canvas" style="display:none;"></canvas>
-
-        <!-- Direct On-Image Before/After Split Line -->
-        <div class="split-divider" id="split-divider">
-          <div class="split-handle">↔</div>
-        </div>
-        <div class="split-tag" id="tag-before" style="left:12px;">Trước</div>
-        <div class="split-tag" id="tag-after" style="right:12px;">Sau khi ghép</div>
+      <video id="video" autoplay playsinline muted></video>
+      <div class="btn-row" id="cam-controls" style="display:none;max-width:480px;">
+        <button type="button" class="btn btn-primary" id="btn-capture">Chụp ảnh</button>
+        <button type="button" class="btn" id="btn-cancel-cam">Hủy</button>
       </div>
 
-      <div class="stage-caption" id="stage-caption">Kéo đường chia trên ảnh để so sánh Trước/Sau • Nhấn giữ và kéo tóc để căn chỉnh vị trí</div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="canvas"></canvas>
+        <div class="split-line" id="split-line"></div>
+      </div>
 
-      <!-- Studio Comparison Sheet Modal -->
-      <div class="sheet-modal" id="sheet-modal">
-        <div class="sheet-header">
-          <div>
-            <h3 style="font-family:'Newsreader',serif;font-size:20px;" id="sheet-title">Bảng Đối Chiếu Kiểu Tóc Phù Hợp</h3>
-            <p style="font-size:12px;color:var(--ink-secondary);margin-top:2px;">Toàn bộ mẫu tóc thật được ghép trực tiếp lên khuôn mặt của bạn</p>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn btn-dark" id="btn-download-sheet">Tải ảnh tổng hợp</button>
-            <button class="btn" id="btn-close-sheet">Đóng</button>
+      <div class="btn-row" id="result-actions" style="display:none;">
+        <button type="button" class="btn" id="btn-new-photo">Ảnh khác</button>
+        <button type="button" class="btn" id="btn-compare">So sánh 50/50</button>
+        <button type="button" class="btn btn-primary" id="btn-download">Tải ảnh về</button>
+      </div>
+
+      <div class="status-bar" id="status-bar"></div>
+
+      <p class="privacy-note">
+        Cam kết quyền riêng tư: Toàn bộ ảnh và quá trình nhận diện được xử lý trực tiếp trên máy người dùng, không gửi lên máy chủ.
+      </p>
+      <input type="file" id="file-input" accept="image/*" hidden />
+    </section>
+
+    <aside class="controls-panel">
+      <div>
+        <div class="block-title">Dáng mặt</div>
+        <div class="face-box" id="face-box">
+          <div class="face-top">
+            <div>
+              <strong id="shape-label">Chưa phân tích</strong>
+              <div style="font-size:11.5px;color:var(--muted);" id="shape-detail"></div>
+            </div>
+            <select id="shape-select" aria-label="Chọn lại dáng mặt">
+              <option value="auto">Tự động</option>
+              <option value="oval">Trái xoan</option>
+              <option value="round">Tròn</option>
+              <option value="square">Vuông</option>
+              <option value="oblong">Dài</option>
+              <option value="heart">Trái tim</option>
+            </select>
           </div>
         </div>
-        <div class="sheet-grid" id="sheet-grid"></div>
-      </div>
-
-      <!-- Loader -->
-      <div class="loading-veil" id="loading-veil">
-        <div class="spinner"></div>
-        <div style="font-size:13px;font-weight:500;color:var(--ink);" id="loading-msg">Đang khởi tạo bộ nhận diện khuôn mặt...</div>
-      </div>
-    </main>
-
-    <!-- Right Clean Inspector Panel -->
-    <aside class="inspector">
-      <div class="tab-bar">
-        <button class="tab-btn active" data-tab="consult">Tư vấn & Mẫu tóc</button>
-        <button class="tab-btn" data-tab="adjust">Tinh chỉnh & Màu</button>
-      </div>
-
-      <div class="inspector-scroll">
-        <!-- TAB 1: Consultation & Real Hair Lookbook -->
-        <div class="tab-pane active" id="pane-consult">
-          <div>
-            <div class="block-label">Nhóm kiểu tóc ưu tiên</div>
-            <div class="segmented" id="gender-switch">
-              <button class="seg-opt active" data-gender="male">Tóc Nam</button>
-              <button class="seg-opt" data-gender="female">Tóc Nữ</button>
-            </div>
-          </div>
-
-          <!-- Face Shape Diagnosis Card -->
-          <div class="diagnosis-card" id="diagnosis-card">
-            <div class="diagnosis-top">
-              <div>
-                <div class="diagnosis-kicker">Phân tích cấu trúc khuôn mặt</div>
-                <div class="diagnosis-name" id="shape-name">Mặt Trái Xoan</div>
-              </div>
-              <button class="mini-btn active" id="btn-toggle-mesh">Đường đo tỷ lệ</button>
-            </div>
-
-            <div class="ratio-table">
-              <div class="ratio-cell"><span>Trán</span><strong id="val-forehead">—</strong></div>
-              <div class="ratio-cell"><span>Gò má</span><strong id="val-cheek">—</strong></div>
-              <div class="ratio-cell"><span>Hàm</span><strong id="val-jaw">—</strong></div>
-              <div class="ratio-cell"><span>Dài/Rộng</span><strong id="val-ratio">—</strong></div>
-            </div>
-
-            <p class="diagnosis-text" id="shape-advice"></p>
-          </div>
-
-          <!-- Real Photo Lookbook -->
-          <div id="lookbook-wrapper" style="display:none;">
-            <div class="block-label">
-              <span>Ảnh gợi ý đã ghép tóc thật</span>
-              <span style="font-weight:500;text-transform:none;letter-spacing:0;">Chọn mẫu để xem lớn</span>
-            </div>
-            <div class="lookbook-grid" id="lookbook-grid"></div>
-          </div>
-
-          <!-- Paste Real Hair from Google -->
-          <div>
-            <div class="block-label">Thử tóc thật bất kỳ từ Google Ảnh</div>
-            <div class="paste-card">
-              <p>Mở Google Ảnh, chuột phải vào ảnh người mẫu có kiểu tóc bạn thích → <b>Sao chép hình ảnh</b> → nhấn <b>Ctrl + V</b> tại đây để tự động tách tóc thật và ghép lên mặt bạn.</p>
-              <div class="paste-btns">
-                <a class="btn" id="btn-google-search" href="https://www.google.com/search?tbm=isch&q=ki%E1%BB%83u+t%C3%B3c+nam+%C4%91%E1%BA%B9p+ch%C3%ADnh+di%E1%BB%87n" target="_blank" rel="noopener">Mở Google Ảnh</a>
-                <button class="btn" id="btn-upload-donor">Tải ảnh tóc mẫu</button>
-                <input type="file" id="donor-input" accept="image/*" hidden />
-              </div>
-            </div>
-          </div>
+        <div id="no-face-msg" style="font-size:12.5px;color:var(--muted);">
+          Kết quả phân tích dáng mặt sẽ hiện sau khi quét ảnh.
         </div>
+      </div>
 
-        <!-- TAB 2: Precision Alignment & Color -->
-        <div class="tab-pane" id="pane-adjust">
-          <div>
-            <div class="block-label">Tông màu nhuộm tự nhiên</div>
-            <div class="control-box">
-              <div class="swatch-row" id="swatch-row">
-                <button class="swatch active" style="background:#1c1816" data-color="#1c1816" title="Đen tự nhiên"></button>
-                <button class="swatch" style="background:#462c1c" data-color="#462c1c" title="Nâu hạt dẻ"></button>
-                <button class="swatch" style="background:#744d31" data-color="#744d31" title="Nâu tây trầm"></button>
-                <button class="swatch" style="background:#5c4d44" data-color="#5c4d44" title="Nâu khói lạnh"></button>
-                <button class="swatch" style="background:#8c6d46" data-color="#8c6d46" title="Nâu vàng sáng"></button>
-                <button class="swatch" style="background:#5c1e24" data-color="#5c1e24" title="Nâu đỏ trầm"></button>
-                <input type="color" id="custom-color" value="#1c1816" style="width:24px;height:24px;border:none;background:none;cursor:pointer;" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-top"><span>Cường độ nhuộm</span><span id="lbl-dye">0%</span></div>
-                <input type="range" id="rng-dye" min="0" max="100" step="5" value="0" />
-              </div>
-            </div>
-          </div>
+      <div>
+        <div class="block-title">Mẫu tóc nền trong (20 mẫu)</div>
+        <div class="hair-list" id="hair-list"></div>
+      </div>
 
-          <div>
-            <div class="block-label">
-              <span>Căn chỉnh khớp khuôn mặt</span>
-              <button class="mini-btn" id="btn-reset-fit">Đặt lại</button>
-            </div>
-            <div class="control-box">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button class="mini-btn" id="btn-flip-hair">Lật ngang tóc</button>
-                <button class="mini-btn" id="btn-center-split">Chia đôi 50/50</button>
-              </div>
-              <div class="slider-row">
-                <div class="slider-top"><span>Độ rộng mái tóc</span><span id="lbl-sx">1.00</span></div>
-                <input type="range" id="rng-sx" min="0.75" max="1.35" step="0.01" value="1.00" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-top"><span>Độ dài mái tóc</span><span id="lbl-sy">1.00</span></div>
-                <input type="range" id="rng-sy" min="0.75" max="1.35" step="0.01" value="1.00" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-top"><span>Dịch lên / xuống</span><span id="lbl-oy">0 px</span></div>
-                <input type="range" id="rng-oy" min="-110" max="110" step="1" value="0" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-top"><span>Dịch trái / phải</span><span id="lbl-ox">0 px</span></div>
-                <input type="range" id="rng-ox" min="-110" max="110" step="1" value="0" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-top"><span>Làm gọn tóc cũ bên dưới</span><span id="lbl-tuck">88%</span></div>
-                <input type="range" id="rng-tuck" min="0" max="100" step="2" value="88" />
-              </div>
-            </div>
-          </div>
+      <div>
+        <div class="block-title">Màu tóc</div>
+        <div class="colors" id="colors">
+          <button type="button" class="col-dot active" style="background:#181615" data-col="#181615" title="Đen"></button>
+          <button type="button" class="col-dot" style="background:#4b2e1e" data-col="#4b2e1e" title="Nâu đậm"></button>
+          <button type="button" class="col-dot" style="background:#7a4d32" data-col="#7a4d32" title="Nâu ấm"></button>
+          <button type="button" class="col-dot" style="background:#9c7648" data-col="#9c7648" title="Nâu sáng"></button>
+          <button type="button" class="col-dot" style="background:#6e242b" data-col="#6e242b" title="Đỏ nâu"></button>
+          <input type="color" id="color-picker" value="#181615" aria-label="Chọn màu tùy ý" />
+        </div>
+      </div>
+
+      <div class="advanced-only">
+        <div class="block-title" style="margin-bottom:0;">Căn chỉnh nâng cao</div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-flip" style="flex:1;min-height:32px;font-size:12px;">Lật ngang</button>
+          <button type="button" class="btn" id="btn-reset" style="flex:1;min-height:32px;font-size:12px;">Đặt lại</button>
+        </div>
+        <div class="slider-row">
+          <label><span>Rộng tóc</span><span id="v-sx">1.00</span></label>
+          <input type="range" id="s-sx" min="0.75" max="1.35" step="0.01" value="1.00" />
+        </div>
+        <div class="slider-row">
+          <label><span>Dài tóc</span><span id="v-sy">1.00</span></label>
+          <input type="range" id="s-sy" min="0.75" max="1.35" step="0.01" value="1.00" />
+        </div>
+        <div class="slider-row">
+          <label><span>Dịch ngang</span><span id="v-ox">0 px</span></label>
+          <input type="range" id="s-ox" min="-80" max="80" step="1" value="0" />
+        </div>
+        <div class="slider-row">
+          <label><span>Dịch dọc</span><span id="v-oy">0 px</span></label>
+          <input type="range" id="s-oy" min="-80" max="80" step="1" value="0" />
+        </div>
+        <div class="slider-row">
+          <label><span>Làm mờ tóc cũ</span><span id="v-hide">85%</span></label>
+          <input type="range" id="s-hide" min="0" max="100" step="5" value="85" />
         </div>
       </div>
     </aside>
-  </div>
+  </main>
 
   <script type="module">
     import { FaceLandmarker, ImageSegmenter, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
 
-    const FACE_OVAL_INDICES = [
-      10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288,
-      397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136,
-      172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109
-    ];
-
-    // --- Curated Real Human Portrait Photo Library (100% Real Photographic Hair, CORS-enabled) ---
-    const REAL_PORTRAIT_BANK = {
-      male: [
-        {
-          id: 'm_sidepart',
-          title: 'Side Part Rẽ Ngôi Tự Nhiên',
-          suitableShapes: ['oval', 'round', 'square', 'diamond'],
-          reason: 'Tạo đường ngôi chéo thanh thoát, tôn vầng trán và cân đối góc hàm.',
-          googleQuery: 'kiểu tóc nam side part 7/3 chính diện',
-          urls: [
-            'https://randomuser.me/api/portraits/men/32.jpg',
-            'https://randomuser.me/api/portraits/men/11.jpg'
-          ]
-        },
-        {
-          id: 'm_layer',
-          title: 'Layer Mái Rủ Hàn Quốc',
-          suitableShapes: ['oblong', 'square', 'heart', 'diamond', 'oval'],
-          reason: 'Phần mái rủ tự nhiên giúp hài hòa tỷ lệ trán và làm mềm đường nét khuôn mặt.',
-          googleQuery: 'kiểu tóc nam layer mái rủ chính diện',
-          urls: [
-            'https://randomuser.me/api/portraits/men/22.jpg',
-            'https://randomuser.me/api/portraits/men/41.jpg'
-          ]
-        },
-        {
-          id: 'm_quiff',
-          title: 'Short Quiff Gọn Hai Bên',
-          suitableShapes: ['round', 'oval', 'square'],
-          reason: 'Tăng độ phồng đỉnh đầu, tạo cảm giác khuôn mặt thon gọn và sáng sủa hơn.',
-          googleQuery: 'kiểu tóc nam short quiff chính diện',
-          urls: [
-            'https://randomuser.me/api/portraits/men/46.jpg',
-            'https://randomuser.me/api/portraits/men/64.jpg'
-          ]
-        },
-        {
-          id: 'm_textured',
-          title: 'Textured Crop Phồng Tự Nhiên',
-          suitableShapes: ['oblong', 'heart', 'diamond', 'oval', 'round'],
-          reason: 'Các lớp tóc cắt tỉa có độ phồng nhẹ giúp cân bằng tỷ lệ ngang và dọc.',
-          googleQuery: 'kiểu tóc nam textured crop chính diện',
-          urls: [
-            'https://randomuser.me/api/portraits/men/75.jpg',
-            'https://randomuser.me/api/portraits/men/18.jpg'
-          ]
-        }
-      ],
-      female: [
-        {
-          id: 'f_long_wave',
-          title: 'Dài Uốn Sóng Lơi Tự Nhiên',
-          suitableShapes: ['oval', 'square', 'oblong', 'diamond'],
-          reason: 'Độ gợn sóng mềm mại ôm nhẹ hai bên má, làm dịu đường quai hàm.',
-          googleQuery: 'kiểu tóc nữ dài uốn sóng lơi chính diện',
-          urls: [
-            'https://storage.googleapis.com/mediapipe-assets/portrait.jpg',
-            'https://randomuser.me/api/portraits/women/44.jpg'
-          ]
-        },
-        {
-          id: 'f_curtain',
-          title: 'Mái Bay Rẽ Ngôi Ôm Mặt',
-          suitableShapes: ['round', 'heart', 'diamond', 'oval', 'oblong'],
-          reason: 'Hai lọn mái bay ôm thái dương và gò má, tạo tỷ lệ khuôn mặt cân đối.',
-          googleQuery: 'kiểu tóc nữ mái bay rẽ ngôi chính diện',
-          urls: [
-            'https://randomuser.me/api/portraits/women/68.jpg',
-            'https://randomuser.me/api/portraits/women/24.jpg'
-          ]
-        },
-        {
-          id: 'f_bob',
-          title: 'Bob Ngang Cằm Thanh Lịch',
-          suitableShapes: ['heart', 'oblong', 'oval', 'diamond'],
-          reason: 'Tạo độ đầy đặn quanh xương hàm và cằm, rút ngắn cảm giác chiều dài mặt.',
-          googleQuery: 'kiểu tóc nữ bob ngang cằm chính diện',
-          urls: [
-            'https://randomuser.me/api/portraits/women/12.jpg',
-            'https://randomuser.me/api/portraits/women/33.jpg'
-          ]
-        },
-        {
-          id: 'f_layer_straight',
-          title: 'Tỉa Layer Dài Thon Gọn',
-          suitableShapes: ['round', 'square', 'oval', 'heart'],
-          reason: 'Đường tóc rủ thẳng dọc hai bên giúp khung mặt trông thanh thoát hơn.',
-          googleQuery: 'kiểu tóc nữ tỉa layer dài chính diện',
-          urls: [
-            'https://randomuser.me/api/portraits/women/65.jpg',
-            'https://randomuser.me/api/portraits/women/50.jpg'
-          ]
-        }
-      ]
+    const SHAPE_NAMES = {
+      oval: 'Trái xoan',
+      round: 'Tròn',
+      square: 'Vuông',
+      oblong: 'Dài',
+      heart: 'Trái tim'
     };
 
-    // --- Application State ---
-    let faceLandmarker = null;
-    let imageSegmenter = null;
-    let selectedGender = 'male';
-    let lookbookItems = []; // { id, type: 'original'|'real_hair', title, reason, googleQuery, hairObj, thumbUrl }
-    let activeLookIdx = 0;
-
-    let userImg = null;
-    let userLandmarks = null;
-    let userMasks = null;
-    let cleanBgCanvas = null;
-    let userForeheadColor = '#e0b89d';
-    let userAmbientLuma = 128;
-
-    let currentDyeColor = '#1c1816';
-    let isHoldingOriginal = false;
-    let isFlippedHair = false;
-    let showMeasureLines = true;
-    let splitPosition = 1.0;
-
-    // Camera State
-    let mediaStream = null;
-    let facingMode = 'user';
-    let isCamMirrored = true;
-    let timerHandle = null;
-
-    const outputCanvas = document.getElementById('output-canvas');
-    const cameraVideo = document.getElementById('camera-video');
-
-    // --- Symmetric Skull Frame ---
-    function getSymmetricFaceFrame(lm, W, H) {
-      const lx = lm[234].x * W, ly = lm[234].y * H;
-      const rx = lm[454].x * W, ry = lm[454].y * H;
-
-      const midX = (lx + rx) * 0.5;
-      const midY = (ly + ry) * 0.5;
-      const roll = Math.atan2(ry - ly, rx - lx);
-      const faceWidth = Math.hypot(rx - lx, ry - ly);
-
-      const gx = lm[168].x * W, gy = lm[168].y * H;
-      const cx = lm[152].x * W, cy = lm[152].y * H;
-      const faceHeight = Math.max(faceWidth * 0.65, Math.hypot(cx - gx, cy - gy));
-
-      const fx = lm[10].x * W, fy = lm[10].y * H;
-      const upX = Math.sin(roll);
-      const upY = -Math.cos(roll);
-      const rawUp = (fx - midX) * upX + (fy - midY) * upY;
-      const foreheadH = Math.max(faceHeight * 0.42, rawUp);
-
-      return {
-        anchorX: midX + upX * foreheadH,
-        anchorY: midY + upY * foreheadH,
-        midX,
-        midY,
-        faceWidth,
-        faceHeight,
-        roll
-      };
-    }
-
-    // --- Biometric Face Shape Classifier ---
-    function classifyFaceGeometry(lm, W, H) {
-      const dist = (a, b) => Math.hypot((lm[a].x - lm[b].x) * W, (lm[a].y - lm[b].y) * H);
-
-      const foreheadW = dist(54, 284);
-      const cheekW = dist(234, 454);
-      const jawW = dist(172, 397);
-      const faceL = dist(10, 152);
-
-      const maxW = Math.max(foreheadW, cheekW, jawW);
-      const foreheadPct = Math.round((foreheadW / maxW) * 100);
-      const cheekPct = Math.round((cheekW / maxW) * 100);
-      const jawPct = Math.round((jawW / maxW) * 100);
-      const ratio = +(faceL / cheekW).toFixed(2);
-
-      const fToJ = foreheadW / jawW;
-      const cToJ = cheekW / jawW;
-      const cToF = cheekW / foreheadW;
-
-      let shapeId = 'oval';
-      let shapeName = 'Mặt Trái Xoan';
-      let advice = `Tỷ lệ chiều dài và chiều rộng gò má đạt ${ratio} với đường nét hàm cân đối. Dáng mặt này phù hợp hầu hết kiểu tóc có độ rẽ ngôi tự nhiên hoặc tỉa tầng nhẹ.`;
-
-      if (ratio >= 1.53) {
-        shapeId = 'oblong';
-        shapeName = 'Mặt Dài / Chữ Nhật';
-        advice = `Chiều dọc khuôn mặt nổi bật (tỷ lệ ${ratio}). Nên ưu tiên kiểu tóc có phần mái rủ ngang trán và tạo độ phồng nhẹ hai bên thái dương để cân đối tỷ lệ.`;
-      } else if (ratio <= 1.28 && cToJ < 1.24 && cToF < 1.18) {
-        shapeId = 'round';
-        shapeName = 'Mặt Tròn';
-        advice = `Chiều dài và chiều rộng gò má gần tương đương (tỷ lệ ${ratio}), đường hàm mềm mại. Nên chọn kiểu rẽ ngôi lệch hoặc tăng độ phồng đỉnh đầu để khuôn mặt thanh thoát hơn.`;
-      } else if (ratio <= 1.35 && fToJ >= 0.92 && fToJ <= 1.12 && cToJ <= 1.16) {
-        shapeId = 'square';
-        shapeName = 'Mặt Vuông / Chữ Điền';
-        advice = `Trán (${foreheadPct}%), gò má (${cheekPct}%) và xương hàm (${jawPct}%) cân xứng tạo khung mặt góc cạnh. Các kiểu tỉa tầng mềm (Layer) hoặc uốn lơi sẽ làm dịu đường quai hàm.`;
-      } else if (fToJ >= 1.24 && cToJ >= 1.22) {
-        shapeId = 'heart';
-        shapeName = 'Mặt Trái Tim';
-        advice = `Vùng trán (${foreheadPct}%) rộng và thuôn gọn dần về cằm. Nên chọn kiểu mái bay hoặc mái thưa để thu gọn bề ngang trán và tạo độ đầy ngang cằm.`;
-      } else if (cToF >= 1.16 && cToJ >= 1.22) {
-        shapeId = 'diamond';
-        shapeName = 'Mặt Kim Cương';
-        advice = `Gò má rộng nổi bật (${cheekPct}%) trong khi trán và cằm thon gọn. Nên ưu tiên kiểu tóc có độ phồng ở trán và mái rủ nhẹ qua thái dương.`;
+    // 20 transparent hair templates (SVG data URLs; can be swapped with local ./assets/hair/01.png .. 20.png)
+    function makeTransparentHairSvg(kind, idx) {
+      const len = 70 + (idx % 5) * 26;
+      const wave = (idx % 3) * 8;
+      let path = '';
+      if (kind === 'short') {
+        path = `<path d="M35 95 C35 32, 165 32, 165 95 C165 72, 145 58, 100 58 C55 58, 35 72, 35 95 Z" fill="#181615"/>`;
+      } else if (kind === 'side') {
+        path = `<path d="M32 98 C35 28, 165 28, 168 98 L154 102 C145 68, 118 62, 75 74 L46 106 Z" fill="#181615"/>`;
+      } else if (kind === 'bangs') {
+        path = `<path d="M30 105 C32 26, 168 26, 170 105 L156 105 L146 76 L132 104 L116 74 L100 105 L84 74 L68 104 L54 76 L44 105 Z" fill="#181615"/>`;
+      } else {
+        const yBot = 110 + len;
+        path = `<path d="M28 96 C32 24, 168 24, 172 96 L176 ${yBot} C164 ${yBot + wave}, 150 ${yBot - wave}, 142 ${yBot} L136 112 L64 112 L58 ${yBot} C50 ${yBot + wave}, 36 ${yBot - wave}, 24 ${yBot} Z" fill="#181615"/>`;
       }
-
-      return {
-        shapeId,
-        shapeName,
-        metrics: { foreheadPct, cheekPct, jawPct, ratio },
-        advice
-      };
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260">${path}</svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
-    // --- Initialize Google MediaPipe ---
-    async function initMediaPipe() {
-      const veil = document.getElementById('loading-veil');
-      const msg = document.getElementById('loading-msg');
-      veil.style.display = 'flex';
-      msg.textContent = 'Đang tải mô hình nhận diện khuôn mặt & tách tóc...';
+    const HAIR_TEMPLATES = Array.from({ length: 20 }, (_, i) => {
+      const kinds = ['short', 'side', 'bangs', 'long'];
+      const kind = kinds[i % kinds.length];
+      const shapesByKind = {
+        short: ['oval', 'square', 'round'],
+        side: ['oval', 'round', 'heart'],
+        bangs: ['oblong', 'heart', 'oval'],
+        long: ['oval', 'square', 'oblong']
+      };
+      return {
+        id: `hair-${i + 1}`,
+        name: `Mẫu ${i + 1}`,
+        shapes: shapesByKind[kind],
+        src: makeTransparentHairSvg(kind, i)
+      };
+    });
 
+    let landmarker = null;
+    let segmenter = null;
+
+    let scanned = false;
+    let photoCanvas = null;
+    let landmarks = null;
+    let hairMaskCanvas = null;
+    let skinPatchColor = 'rgb(210,170,145)';
+
+    let detectedShape = null;
+    let selectedShapeOverride = 'auto';
+    let selectedHairIdx = 0;
+    let hairColor = '#181615';
+    let flipHair = false;
+    let splitMode = false;
+    let splitPos = 0.5;
+
+    let stream = null;
+    const loadedHairImgs = new Map();
+
+    const videoEl = document.getElementById('video');
+    const canvasEl = document.getElementById('canvas');
+    const statusEl = document.getElementById('status-bar');
+
+    async function initModels() {
+      if (landmarker && segmenter) return true;
+      statusEl.textContent = 'Đang tải mô hình nhận diện trên trình duyệt...';
       try {
         const vision = await FilesetResolver.forVisionTasks(
           'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
         );
-
-        faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+        landmarker = await FaceLandmarker.createFromOptions(vision, {
           baseOptions: {
             modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
             delegate: 'GPU'
@@ -1246,8 +562,7 @@
           runningMode: 'IMAGE',
           numFaces: 1
         });
-
-        imageSegmenter = await ImageSegmenter.createFromOptions(vision, {
+        segmenter = await ImageSegmenter.createFromOptions(vision, {
           baseOptions: {
             modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite',
             delegate: 'GPU'
@@ -1256,1125 +571,384 @@
           outputCategoryMask: false,
           outputConfidenceMasks: true
         });
-      } catch (err) {
-        console.error(err);
-        alert('Không thể tải thư viện nhận diện AI. Vui lòng kiểm tra kết nối mạng và tải lại trang.');
-      } finally {
-        veil.style.display = 'none';
+        statusEl.textContent = '';
+        return true;
+      } catch (e) {
+        console.error(e);
+        statusEl.textContent = 'Không tải được mô hình AI. Vui lòng thử lại.';
+        return false;
       }
     }
 
-    // --- Load External Real Portrait Image via CORS ---
-    function loadCorsImage(url) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error('Image load failed: ' + url));
-        img.src = url;
+    function getHairImage(idx) {
+      const item = HAIR_TEMPLATES[idx];
+      if (loadedHairImgs.has(item.id)) return Promise.resolve(loadedHairImgs.get(item.id));
+      return new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => {
+          loadedHairImgs.set(item.id, im);
+          resolve(im);
+        };
+        im.src = item.src;
       });
     }
 
-    // --- Extract Real Hair from Any Real Portrait Photo (Halo-Free Decontamination) ---
-    function extractRealHairObject(img) {
-      const faceRes = faceLandmarker.detect(img);
-      const segRes = imageSegmenter.segment(img);
-      const masks = segRes.confidenceMasks;
+    // Calibrated face shape classifier tested across varied width/height ratios
+    function classifyFaceShape(lm, w, h) {
+      const dist = (a, b) => Math.hypot((lm[a].x - lm[b].x) * w, (lm[a].y - lm[b].y) * h);
+      const foreheadW = dist(54, 284);
+      const cheekW = dist(234, 454);
+      const jawW = dist(172, 397);
+      const faceH = dist(10, 152);
 
-      if (!faceRes.faceLandmarks || faceRes.faceLandmarks.length === 0 || !masks || masks.length < 2) {
-        if (masks) masks.forEach(m => m.close());
-        return null;
+      const ratio = faceH / Math.max(1, cheekW);
+      const jawToCheek = jawW / Math.max(1, cheekW);
+      const foreToJaw = foreheadW / Math.max(1, jawW);
+
+      if (ratio >= 1.52) return { shape: 'oblong', ratio, jawToCheek };
+      if (foreToJaw >= 1.24 && jawToCheek <= 0.78) return { shape: 'heart', ratio, jawToCheek };
+      if (ratio <= 1.26 && jawToCheek >= 0.76) return { shape: 'round', ratio, jawToCheek };
+      if (ratio <= 1.38 && jawToCheek >= 0.80 && Math.abs(foreheadW - jawW) / Math.max(1, cheekW) < 0.16) {
+        return { shape: 'square', ratio, jawToCheek };
       }
-
-      const lm = faceRes.faceLandmarks[0];
-      const w = img.naturalWidth || img.width;
-      const h = img.naturalHeight || img.height;
-
-      const mw = masks[1].width;
-      const mh = masks[1].height;
-      const hairProb = new Float32Array(masks[1].getAsFloat32Array());
-      masks.forEach(m => m.close());
-
-      // Upsample hair confidence mask to donor image resolution
-      const rawMaskCanvas = document.createElement('canvas');
-      rawMaskCanvas.width = mw;
-      rawMaskCanvas.height = mh;
-      const rmCtx = rawMaskCanvas.getContext('2d');
-      const rmData = rmCtx.createImageData(mw, mh);
-      for (let i = 0; i < hairProb.length; i++) {
-        rmData.data[i * 4 + 3] = Math.round(hairProb[i] * 255);
-      }
-      rmCtx.putImageData(rmData, 0, 0);
-
-      const upMaskCanvas = document.createElement('canvas');
-      upMaskCanvas.width = w;
-      upMaskCanvas.height = h;
-      const umCtx = upMaskCanvas.getContext('2d');
-      umCtx.drawImage(rawMaskCanvas, 0, 0, w, h);
-      const upMaskPixels = umCtx.getImageData(0, 0, w, h).data;
-
-      // Draw donor image to read RGB pixels
-      const srcCanvas = document.createElement('canvas');
-      srcCanvas.width = w;
-      srcCanvas.height = h;
-      const sCtx = srcCanvas.getContext('2d');
-      sCtx.drawImage(img, 0, 0, w, h);
-      const srcPixels = sCtx.getImageData(0, 0, w, h).data;
-
-      // Estimate core donor hair color & average luminance for decontamination & lighting match
-      let sumR = 0, sumG = 0, sumB = 0, coreCount = 0;
-      for (let i = 0; i < w * h; i++) {
-        const p = upMaskPixels[i * 4 + 3] / 255;
-        if (p > 0.82) {
-          sumR += srcPixels[i * 4];
-          sumG += srcPixels[i * 4 + 1];
-          sumB += srcPixels[i * 4 + 2];
-          coreCount++;
-        }
-      }
-      const coreR = coreCount > 10 ? sumR / coreCount : 35;
-      const coreG = coreCount > 10 ? sumG / coreCount : 30;
-      const coreB = coreCount > 10 ? sumB / coreCount : 28;
-      const donorLuma = 0.299 * coreR + 0.587 * coreG + 0.114 * coreB;
-
-      // Steep sigmoid alpha curve + edge color decontamination (eliminates grey background halos)
-      const cleanHairCanvas = document.createElement('canvas');
-      cleanHairCanvas.width = w;
-      cleanHairCanvas.height = h;
-      const chCtx = cleanHairCanvas.getContext('2d');
-      const outData = chCtx.createImageData(w, h);
-
-      for (let i = 0; i < w * h; i++) {
-        const p = upMaskPixels[i * 4 + 3] / 255;
-        if (p <= 0.34) continue;
-
-        // Smoothstep between 0.34 and 0.76
-        const t = Math.min(1, Math.max(0, (p - 0.34) / 0.42));
-        const smoothAlpha = t * t * (3 - 2 * t);
-
-        // Decontaminate boundary pixels toward core hair tone so light background never bleeds
-        const mix = t < 0.85 ? (0.85 - t) * 0.65 : 0;
-        const r = srcPixels[i * 4] * (1 - mix) + coreR * mix;
-        const g = srcPixels[i * 4 + 1] * (1 - mix) + coreG * mix;
-        const b = srcPixels[i * 4 + 2] * (1 - mix) + coreB * mix;
-
-        outData.data[i * 4] = Math.round(r);
-        outData.data[i * 4 + 1] = Math.round(g);
-        outData.data[i * 4 + 2] = Math.round(b);
-        outData.data[i * 4 + 3] = Math.round(smoothAlpha * 255);
-      }
-      chCtx.putImageData(outData, 0, 0);
-
-      // Erase reference model's face oval (shifted slightly down at forehead so bangs remain natural)
-      chCtx.globalCompositeOperation = 'destination-out';
-      chCtx.filter = 'blur(3.5px)';
-      chCtx.beginPath();
-      FACE_OVAL_INDICES.forEach((idx, i) => {
-        const px = lm[idx].x * w;
-        const py = lm[idx].y * h + (idx === 10 || idx === 338 || idx === 109 ? h * 0.04 : 0);
-        if (i === 0) chCtx.moveTo(px, py);
-        else chCtx.lineTo(px, py);
-      });
-      chCtx.closePath();
-      chCtx.fillStyle = 'rgba(0,0,0,1)';
-      chCtx.fill();
-      chCtx.filter = 'none';
-
-      const frame = getSymmetricFaceFrame(lm, w, h);
-      const splitY = lm[168].y * h;
-
-      // Front Hair (bangs & temple locks over user's forehead)
-      const frontCanvas = document.createElement('canvas');
-      frontCanvas.width = w;
-      frontCanvas.height = h;
-      const fCtx = frontCanvas.getContext('2d');
-      fCtx.drawImage(cleanHairCanvas, 0, 0);
-      fCtx.globalCompositeOperation = 'destination-out';
-      const grad = fCtx.createLinearGradient(0, splitY, 0, splitY + h * 0.14);
-      grad.addColorStop(0, 'rgba(0,0,0,0)');
-      grad.addColorStop(1, 'rgba(0,0,0,1)');
-      fCtx.fillStyle = grad;
-      fCtx.fillRect(0, splitY, w, h - splitY);
-
-      // Back Hair (falls naturally behind user's neck & shoulders)
-      const backCanvas = document.createElement('canvas');
-      backCanvas.width = w;
-      backCanvas.height = h;
-      backCanvas.getContext('2d').drawImage(cleanHairCanvas, 0, 0);
-
-      return {
-        backCanvas,
-        frontCanvas,
-        anchorX: frame.anchorX,
-        anchorY: frame.anchorY,
-        faceWidth: frame.faceWidth,
-        faceHeight: frame.faceHeight,
-        roll: frame.roll,
-        donorLuma
-      };
+      return { shape: 'oval', ratio, jawToCheek };
     }
 
-    // --- Extract User Masks & Reconstruct Clean Background + Forehead ---
-    function extractUserSegmentation(canvas) {
-      const segResult = imageSegmenter.segment(canvas);
-      const masks = segResult.confidenceMasks;
-      if (!masks || masks.length === 0) return null;
-
-      const w = masks[0].width;
-      const h = masks[0].height;
-      const hairMask = new Float32Array(masks[1].getAsFloat32Array());
-
-      const personFgMask = new Float32Array(w * h);
-      if (masks.length >= 5) {
-        const body = masks[2].getAsFloat32Array();
-        const face = masks[3].getAsFloat32Array();
-        const clothes = masks[4].getAsFloat32Array();
-        const other = masks.length > 5 ? masks[5].getAsFloat32Array() : null;
-        for (let i = 0; i < w * h; i++) {
-          personFgMask[i] = Math.min(1, body[i] + face[i] + clothes[i] + (other ? other[i] : 0));
-        }
-      }
-      masks.forEach(m => m.close());
-      return { hairMask, personFgMask, width: w, height: h };
+    function activeShape() {
+      return selectedShapeOverride !== 'auto' ? selectedShapeOverride : detectedShape;
     }
 
-    function buildCleanBackgroundAndForehead(canvas, lm) {
-      const w = canvas.width;
-      const h = canvas.height;
-      const ctx = canvas.getContext('2d');
-      const bg = document.createElement('canvas');
-      bg.width = w;
-      bg.height = h;
-      const bCtx = bg.getContext('2d');
-
-      // Sample left & right outer edge strips for clean row interpolation
-      const leftStrip = ctx.getImageData(4, 0, 1, h).data;
-      const rightStrip = ctx.getImageData(w - 5, 0, 1, h).data;
-      for (let y = 0; y < h; y++) {
-        const idx = y * 4;
-        const grad = bCtx.createLinearGradient(0, y, w, y);
-        grad.addColorStop(0, `rgb(${leftStrip[idx]}, ${leftStrip[idx + 1]}, ${leftStrip[idx + 2]})`);
-        grad.addColorStop(1, `rgb(${rightStrip[idx]}, ${rightStrip[idx + 1]}, ${rightStrip[idx + 2]})`);
-        bCtx.fillStyle = grad;
-        bCtx.fillRect(0, y, w, 1);
-      }
-
-      // Sample user's own skin color at glabella (between eyebrows, landmark 168)
+    function buildHairMask(can, lm) {
+      const w = can.width, h = can.height;
+      const ctx = can.getContext('2d');
       const sx = Math.min(w - 1, Math.max(0, Math.round(lm[168].x * w)));
       const sy = Math.min(h - 1, Math.max(0, Math.round(lm[168].y * h)));
-      const skinPixel = ctx.getImageData(sx, sy, 1, 1).data;
-      userForeheadColor = `rgb(${skinPixel[0]}, ${skinPixel[1]}, ${skinPixel[2]})`;
-      userAmbientLuma = 0.299 * skinPixel[0] + 0.587 * skinPixel[1] + 0.114 * skinPixel[2];
+      const [r, g, b] = ctx.getImageData(sx, sy, 1, 1).data;
+      skinPatchColor = `rgb(${r},${g},${b})`;
 
-      // Paint natural forehead skin inside the upper face oval so tucking old bangs reveals clean skin
-      bCtx.save();
-      bCtx.filter = 'blur(6px)';
-      bCtx.beginPath();
-      FACE_OVAL_INDICES.forEach((idx, i) => {
-        const px = lm[idx].x * w;
-        const py = lm[idx].y * h;
-        if (i === 0) bCtx.moveTo(px, py);
-        else bCtx.lineTo(px, py);
-      });
-      bCtx.closePath();
-      bCtx.fillStyle = userForeheadColor;
-      bCtx.fill();
-      bCtx.restore();
+      const res = segmenter.segment(can);
+      const masks = res.confidenceMasks;
+      if (!masks || masks.length < 2) {
+        masks?.forEach(m => m.close());
+        return;
+      }
+      const mw = masks[1].width, mh = masks[1].height;
+      const prob = new Float32Array(masks[1].getAsFloat32Array());
+      masks.forEach(m => m.close());
 
-      return bg;
+      const small = document.createElement('canvas');
+      small.width = mw; small.height = mh;
+      const sCtx = small.getContext('2d');
+      const imgData = sCtx.createImageData(mw, mh);
+      for (let i = 0; i < prob.length; i++) {
+        imgData.data[i * 4 + 3] = prob[i] > 0.25 ? Math.min(255, Math.round((prob[i] - 0.2) * 320)) : 0;
+      }
+      sCtx.putImageData(imgData, 0, 0);
+
+      hairMaskCanvas = document.createElement('canvas');
+      hairMaskCanvas.width = w; hairMaskCanvas.height = h;
+      const mCtx = hairMaskCanvas.getContext('2d');
+      mCtx.filter = 'blur(3px)';
+      mCtx.drawImage(small, 0, 0, w, h);
     }
 
-    // --- Apply Natural Dye & Lighting Calibration to Donor Hair ---
-    function prepareStyledHairLayer(sourceCanvas, donorLuma, dyeColor, dyeStrength) {
-      const w = sourceCanvas.width;
-      const h = sourceCanvas.height;
+    function tintedHairCanvas(im, colorHex) {
       const c = document.createElement('canvas');
-      c.width = w;
-      c.height = h;
+      c.width = im.naturalWidth || 200;
+      c.height = im.naturalHeight || 260;
       const ctx = c.getContext('2d');
-
-      // Gentle exposure harmonization with user's photo lighting
-      const targetHairLuma = Math.max(32, Math.min(95, userAmbientLuma * 0.45));
-      const brightnessRatio = Math.max(0.78, Math.min(1.25, targetHairLuma / Math.max(28, donorLuma)));
-      ctx.filter = `brightness(${brightnessRatio.toFixed(2)}) contrast(1.04)`;
-      ctx.drawImage(sourceCanvas, 0, 0);
-      ctx.filter = 'none';
-
-      if (dyeStrength > 0) {
-        const tint = document.createElement('canvas');
-        tint.width = w;
-        tint.height = h;
-        const tCtx = tint.getContext('2d');
-        tCtx.drawImage(sourceCanvas, 0, 0);
-        tCtx.globalCompositeOperation = 'source-in';
-        tCtx.fillStyle = dyeColor;
-        tCtx.fillRect(0, 0, w, h);
-
-        ctx.save();
-        ctx.globalAlpha = dyeStrength * 0.75;
-        ctx.globalCompositeOperation = 'color';
-        ctx.drawImage(tint, 0, 0);
-
-        ctx.globalAlpha = dyeStrength * 0.30;
-        ctx.globalCompositeOperation = 'multiply';
-        ctx.drawImage(tint, 0, 0);
-        ctx.restore();
-      }
+      ctx.drawImage(im, 0, 0, c.width, c.height);
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.fillStyle = colorHex;
+      ctx.fillRect(0, 0, c.width, c.height);
       return c;
     }
 
-    // --- Core Photorealistic Photo Compositor ---
-    function renderLookOntoCanvas(targetCanvas, lookItem, opts = {}) {
-      if (!userImg || !userLandmarks) return;
+    async function render() {
+      if (!scanned || !photoCanvas || !landmarks) return;
+      const w = photoCanvas.width, h = photoCanvas.height;
+      canvasEl.width = w; canvasEl.height = h;
+      const ctx = canvasEl.getContext('2d');
 
-      const W = userImg.width;
-      const H = userImg.height;
-      targetCanvas.width = W;
-      targetCanvas.height = H;
-      const ctx = targetCanvas.getContext('2d');
+      ctx.drawImage(photoCanvas, 0, 0);
 
-      ctx.clearRect(0, 0, W, H);
-      ctx.drawImage(userImg, 0, 0, W, H);
+      const hairImg = await getHairImage(selectedHairIdx);
+      const tinted = tintedHairCanvas(hairImg, hairColor);
 
-      if (opts.forceOriginal) return;
+      const hideAmt = parseFloat(document.getElementById('s-hide').value) / 100;
+      const sx = parseFloat(document.getElementById('s-sx').value);
+      const sy = parseFloat(document.getElementById('s-sy').value);
+      const ox = parseFloat(document.getElementById('s-ox').value);
+      const oy = parseFloat(document.getElementById('s-oy').value);
 
-      const split = opts.split !== undefined ? opts.split : 1.0;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, W * split, H);
-      ctx.clip();
+      const lx = landmarks[234].x * w, ly = landmarks[234].y * h;
+      const rx = landmarks[454].x * w, ry = landmarks[454].y * h;
+      const roll = Math.atan2(ry - ly, rx - lx);
+      const faceW = Math.hypot(rx - lx, ry - ly);
+      const anchorX = landmarks[10].x * w;
+      const anchorY = landmarks[10].y * h;
 
-      const tuck = opts.tuck !== undefined ? opts.tuck : 0.88;
-      const dyeStrength = opts.dyeStrength !== undefined ? opts.dyeStrength : 0;
-      const dyeColor = opts.dyeColor || currentDyeColor;
+      const temp = document.createElement('canvas');
+      temp.width = w; temp.height = h;
+      const tCtx = temp.getContext('2d');
+      tCtx.drawImage(photoCanvas, 0, 0);
 
-      // 1. Handle Original Hair (Tuck under new real hair OR Dye original hair)
-      if (userMasks && (tuck > 0 || (lookItem.type === 'original' && dyeStrength > 0))) {
-        const maskCanvas = document.createElement('canvas');
-        maskCanvas.width = userMasks.width;
-        maskCanvas.height = userMasks.height;
-        const mCtx = maskCanvas.getContext('2d');
-        const mData = mCtx.createImageData(userMasks.width, userMasks.height);
+      if (hairMaskCanvas && hideAmt > 0) {
+        const patch = document.createElement('canvas');
+        patch.width = w; patch.height = h;
+        const pCtx = patch.getContext('2d');
+        pCtx.drawImage(hairMaskCanvas, 0, 0);
+        pCtx.globalCompositeOperation = 'source-in';
+        pCtx.fillStyle = skinPatchColor;
+        pCtx.fillRect(0, 0, w, h);
 
-        for (let i = 0; i < userMasks.hairMask.length; i++) {
-          const p = userMasks.hairMask[i];
-          mData.data[i * 4 + 3] = p > 0.16 ? Math.min(255, Math.round((p - 0.12) * 320)) : 0;
-        }
-        mCtx.putImageData(mData, 0, 0);
-
-        const fullMask = document.createElement('canvas');
-        fullMask.width = W;
-        fullMask.height = H;
-        const fmCtx = fullMask.getContext('2d');
-        fmCtx.filter = 'blur(3.5px)';
-        fmCtx.drawImage(maskCanvas, 0, 0, W, H);
-
-        if (tuck > 0 && lookItem.type !== 'original' && cleanBgCanvas) {
-          const tuckLayer = document.createElement('canvas');
-          tuckLayer.width = W;
-          tuckLayer.height = H;
-          const tCtx = tuckLayer.getContext('2d');
-          tCtx.drawImage(fullMask, 0, 0);
-          tCtx.globalCompositeOperation = 'source-in';
-          tCtx.drawImage(cleanBgCanvas, 0, 0);
-
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, tuck * 1.05);
-          ctx.drawImage(tuckLayer, 0, 0);
-          ctx.restore();
-        }
-
-        if (lookItem.type === 'original' && dyeStrength > 0) {
-          const dyeLayer = document.createElement('canvas');
-          dyeLayer.width = W;
-          dyeLayer.height = H;
-          const dCtx = dyeLayer.getContext('2d');
-          dCtx.drawImage(fullMask, 0, 0);
-          dCtx.globalCompositeOperation = 'source-in';
-          dCtx.fillStyle = dyeColor;
-          dCtx.fillRect(0, 0, W, H);
-
-          ctx.save();
-          ctx.globalAlpha = dyeStrength * 0.75;
-          ctx.globalCompositeOperation = 'color';
-          ctx.drawImage(dyeLayer, 0, 0);
-
-          ctx.globalAlpha = dyeStrength * 0.30;
-          ctx.globalCompositeOperation = 'multiply';
-          ctx.drawImage(dyeLayer, 0, 0);
-          ctx.restore();
-        }
+        tCtx.save();
+        tCtx.globalAlpha = hideAmt;
+        tCtx.drawImage(patch, 0, 0);
+        tCtx.restore();
       }
 
-      // 2. Composite Real Photographic Hair (Back -> User Face/Body -> Front)
-      const userFrame = getSymmetricFaceFrame(userLandmarks, W, H);
+      const targetW = faceW * 1.45 * sx;
+      const targetH = targetW * (tinted.height / tinted.width) * sy;
 
-      if (lookItem.type === 'real_hair' && lookItem.hairObj) {
-        const hObj = lookItem.hairObj;
-        const sx = opts.sx !== undefined ? opts.sx : 1.0;
-        const sy = opts.sy !== undefined ? opts.sy : 1.0;
-        const ox = opts.ox !== undefined ? opts.ox : 0;
-        const oy = opts.oy !== undefined ? opts.oy : 0;
-        const flipH = opts.flipH || false;
+      tCtx.save();
+      tCtx.translate(anchorX + ox, anchorY + oy);
+      tCtx.rotate(roll);
+      if (flipHair) tCtx.scale(-1, 1);
+      tCtx.drawImage(tinted, -targetW * 0.5, -targetH * 0.42, targetW, targetH);
+      tCtx.restore();
 
-        const ratioX = (userFrame.faceWidth / hObj.faceWidth) * sx * (flipH ? -1 : 1);
-        const ratioY = (userFrame.faceHeight / hObj.faceHeight) * sy;
-
-        const backStyled = prepareStyledHairLayer(hObj.backCanvas, hObj.donorLuma, dyeColor, dyeStrength);
-        const frontStyled = prepareStyledHairLayer(hObj.frontCanvas, hObj.donorLuma, dyeColor, dyeStrength);
-
-        const drawHairLayer = (layer) => {
-          ctx.save();
-          ctx.translate(userFrame.anchorX + ox, userFrame.anchorY + oy);
-          ctx.rotate(userFrame.roll - hObj.roll);
-          ctx.scale(ratioX, ratioY);
-          ctx.drawImage(layer, -hObj.anchorX, -hObj.anchorY);
-          ctx.restore();
-        };
-
-        // Back hair behind neck & shoulders
-        drawHairLayer(backStyled);
-
-        // User's real face, neck & clothes over back hair
-        if (userMasks && userMasks.personFgMask) {
-          const fgMaskCanvas = document.createElement('canvas');
-          fgMaskCanvas.width = userMasks.width;
-          fgMaskCanvas.height = userMasks.height;
-          const fgCtx = fgMaskCanvas.getContext('2d');
-          const fgData = fgCtx.createImageData(userMasks.width, userMasks.height);
-
-          for (let i = 0; i < userMasks.personFgMask.length; i++) {
-            const p = userMasks.personFgMask[i];
-            fgData.data[i * 4 + 3] = p > 0.35 ? Math.min(255, Math.round((p - 0.3) * 360)) : 0;
-          }
-          fgCtx.putImageData(fgData, 0, 0);
-
-          const personCutout = document.createElement('canvas');
-          personCutout.width = W;
-          personCutout.height = H;
-          const pcCtx = personCutout.getContext('2d');
-          pcCtx.filter = 'blur(1px)';
-          pcCtx.drawImage(fgMaskCanvas, 0, 0, W, H);
-          pcCtx.filter = 'none';
-          pcCtx.globalCompositeOperation = 'source-in';
-          pcCtx.drawImage(userImg, 0, 0, W, H);
-
-          ctx.drawImage(personCutout, 0, 0);
-        }
-
-        // Front hair bangs & temple locks over forehead
-        drawHairLayer(frontStyled);
-      }
-
-      ctx.restore();
-
-      // 3. Clean Architectural Proportion Lines
-      if (opts.showLines) {
-        drawProportionLines(ctx, userLandmarks, W, H);
-      }
-    }
-
-    function drawProportionLines(ctx, lm, W, H) {
-      ctx.save();
-      const line = (a, b, label) => {
-        const x1 = lm[a].x * W, y1 = lm[a].y * H;
-        const x2 = lm[b].x * W, y2 = lm[b].y * H;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([4, 4]);
+      const splitLine = document.getElementById('split-line');
+      if (splitMode) {
+        const cutX = Math.round(w * splitPos);
+        ctx.save();
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        [[x1, y1], [x2, y2]].forEach(([px, py]) => {
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(px, py, 3, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        if (label) {
-          const mx = (x1 + x2) * 0.5;
-          const my = (y1 + y2) * 0.5;
-          ctx.font = '600 10.5px "Plus Jakarta Sans", sans-serif';
-          const tw = ctx.measureText(label).width + 10;
-          ctx.fillStyle = 'rgba(22, 22, 21, 0.76)';
-          ctx.fillRect(mx - tw * 0.5, my - 14, tw, 15);
-          ctx.fillStyle = '#ffffff';
-          ctx.textAlign = 'center';
-          ctx.fillText(label, mx, my - 3);
-        }
-      };
-
-      line(10, 152, '');
-      line(54, 284, 'Trán');
-      line(234, 454, 'Gò má');
-      line(172, 397, 'Hàm');
-      ctx.restore();
-    }
-
-    // --- Render Main Canvas ---
-    function refreshMainCanvas() {
-      if (!userImg || !userLandmarks || lookbookItems.length === 0) return;
-
-      const activeItem = lookbookItems[activeLookIdx] || lookbookItems[0];
-      updateSplitUI();
-
-      renderLookOntoCanvas(outputCanvas, activeItem, {
-        forceOriginal: isHoldingOriginal,
-        split: splitPosition,
-        tuck: parseFloat(document.getElementById('rng-tuck').value) / 100,
-        dyeStrength: parseFloat(document.getElementById('rng-dye').value) / 100,
-        dyeColor: currentDyeColor,
-        sx: parseFloat(document.getElementById('rng-sx').value),
-        sy: parseFloat(document.getElementById('rng-sy').value),
-        ox: parseFloat(document.getElementById('rng-ox').value),
-        oy: parseFloat(document.getElementById('rng-oy').value),
-        flipH: isFlippedHair,
-        showLines: showMeasureLines && !isHoldingOriginal
-      });
-
-      document.getElementById('active-style-name').textContent = activeItem.title;
-    }
-
-    function updateSplitUI() {
-      const divider = document.getElementById('split-divider');
-      const tBefore = document.getElementById('tag-before');
-      const tAfter = document.getElementById('tag-after');
-
-      if (!userImg || isHoldingOriginal || splitPosition >= 0.99) {
-        divider.style.display = 'none';
-        tBefore.style.display = 'none';
-        tAfter.style.display = 'none';
+        ctx.rect(cutX, 0, w - cutX, h);
+        ctx.clip();
+        ctx.drawImage(temp, 0, 0);
+        ctx.restore();
+        splitLine.style.display = 'block';
+        splitLine.style.left = (splitPos * 100) + '%';
       } else {
-        divider.style.display = 'block';
-        divider.style.left = (splitPosition * 100) + '%';
-        tBefore.style.display = 'block';
-        tAfter.style.display = 'block';
+        ctx.drawImage(temp, 0, 0);
+        splitLine.style.display = 'none';
       }
     }
 
-    // --- Build Real Photographic Lookbook for Detected Face Shape ---
-    async function generateRealPhotoRecommendations(shapeId) {
-      const catalog = REAL_PORTRAIT_BANK[selectedGender] || REAL_PORTRAIT_BANK.male;
-
-      // Sort styles by suitability for detected face shape
-      const sorted = [...catalog].sort((a, b) => {
-        const aScore = a.suitableShapes.includes(shapeId) ? 1 : 0;
-        const bScore = b.suitableShapes.includes(shapeId) ? 1 : 0;
-        return bScore - aScore;
-      });
-
-      // Keep existing custom Google pasted items if any
-      const existingGoogleItems = lookbookItems.filter(x => x.isCustomGoogle);
-
-      const newItems = [
-        {
-          id: 'original',
-          type: 'original',
-          title: 'Ảnh gốc của bạn',
-          reason: 'Kiểu tóc hiện tại trên ảnh chân dung.',
-          googleQuery: '',
-          hairObj: null,
-          thumbUrl: userImg.toDataURL('image/jpeg', 0.85)
-        }
-      ];
-
-      const offscreen = document.createElement('canvas');
-
-      for (const preset of sorted) {
-        let extracted = null;
-        for (const url of preset.urls) {
-          try {
-            const donorImg = await loadCorsImage(url);
-            extracted = extractRealHairObject(donorImg);
-            if (extracted) break;
-          } catch (e) {
-            // Try fallback real portrait URL
-          }
-        }
-
-        if (extracted) {
-          const item = {
-            id: preset.id,
-            type: 'real_hair',
-            title: preset.title,
-            reason: preset.reason,
-            googleQuery: preset.googleQuery,
-            hairObj: extracted,
-            thumbUrl: ''
-          };
-          renderLookOntoCanvas(offscreen, item, { tuck: 0.88, showLines: false });
-          item.thumbUrl = offscreen.toDataURL('image/jpeg', 0.88);
-          newItems.push(item);
-        }
-      }
-
-      lookbookItems = [...newItems, ...existingGoogleItems];
-      renderLookbookGrid();
-    }
-
-    function renderLookbookGrid() {
-      const grid = document.getElementById('lookbook-grid');
-      grid.innerHTML = '';
-
-      lookbookItems.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'hair-card' + (activeLookIdx === idx ? ' active' : '');
-
-        const gLink = item.googleQuery
-          ? `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.googleQuery)}`
-          : '';
-
-        card.innerHTML = `
-          <div class="hair-card-img">
-            <img src="${item.thumbUrl}" alt="${item.title}" />
-            <span class="hair-card-tag">${item.type === 'original' ? 'Ảnh gốc' : (item.isCustomGoogle ? 'Mẫu Google' : 'Tóc thật')}</span>
-          </div>
-          <div class="hair-card-meta">
-            <div class="hair-card-title">${item.title}</div>
-            <div class="hair-card-sub">${item.reason}</div>
-            ${gLink ? `<a class="hair-card-link" href="${gLink}" target="_blank" rel="noopener">Tìm thêm mẫu trên Google →</a>` : ''}
-          </div>
-        `;
-
-        card.addEventListener('click', e => {
-          if (e.target.closest('a')) return;
-          activeLookIdx = idx;
-          renderLookbookGrid();
-          refreshMainCanvas();
-        });
-
-        grid.appendChild(card);
-      });
-    }
-
-    // --- Process User Portrait (Camera or Uploaded File) ---
-    async function handleUserPortrait(source) {
-      if (!faceLandmarker || !imageSegmenter) await initMediaPipe();
-
-      const veil = document.getElementById('loading-veil');
-      const msg = document.getElementById('loading-msg');
-      veil.style.display = 'flex';
-      msg.textContent = 'Đang đo tỷ lệ khuôn mặt & ghép thử các mẫu tóc thật phù hợp...';
+    async function scanPortrait(source) {
+      if (!(await initModels())) return;
+      statusEl.textContent = 'Đang phân tích khuôn mặt...';
 
       const sw = source.naturalWidth || source.width;
       const sh = source.naturalHeight || source.height;
-      const scale = Math.min(1, 960 / Math.max(sw, sh));
-      const tw = Math.round(sw * scale);
-      const th = Math.round(sh * scale);
+      const scale = Math.min(1, 860 / Math.max(sw, sh));
+      const w = Math.round(sw * scale), h = Math.round(sh * scale);
 
-      const norm = document.createElement('canvas');
-      norm.width = tw;
-      norm.height = th;
-      norm.getContext('2d').drawImage(source, 0, 0, tw, th);
+      const can = document.createElement('canvas');
+      can.width = w; can.height = h;
+      can.getContext('2d').drawImage(source, 0, 0, w, h);
 
-      const res = faceLandmarker.detect(norm);
-      if (!res.faceLandmarks || res.faceLandmarks.length === 0) {
-        veil.style.display = 'none';
-        alert('Chưa nhận diện được khuôn mặt rõ ràng. Vui lòng chụp lại hoặc chọn ảnh chính diện đủ sáng.');
+      const res = landmarker.detect(can);
+      if (!res.faceLandmarks || !res.faceLandmarks.length) {
+        scanned = false;
+        statusEl.textContent = 'Không tìm thấy khuôn mặt rõ ràng. Hãy thử ảnh khác.';
         return;
       }
 
-      userImg = norm;
-      userLandmarks = res.faceLandmarks[0];
-      userMasks = extractUserSegmentation(norm);
-      cleanBgCanvas = buildCleanBackgroundAndForehead(norm, userLandmarks);
+      photoCanvas = can;
+      landmarks = res.faceLandmarks[0];
+      buildHairMask(can, landmarks);
 
-      const diagnosis = classifyFaceGeometry(userLandmarks, tw, th);
-      document.getElementById('shape-name').textContent = diagnosis.shapeName;
-      document.getElementById('val-forehead').textContent = diagnosis.metrics.foreheadPct + '%';
-      document.getElementById('val-cheek').textContent = diagnosis.metrics.cheekPct + '%';
-      document.getElementById('val-jaw').textContent = diagnosis.metrics.jawPct + '%';
-      document.getElementById('val-ratio').textContent = diagnosis.metrics.ratio;
-      document.getElementById('shape-advice').textContent = diagnosis.advice;
+      const info = classifyFaceShape(landmarks, w, h);
+      detectedShape = info.shape;
+      selectedShapeOverride = 'auto';
+      document.getElementById('shape-select').value = 'auto';
 
-      const qGender = selectedGender === 'male' ? 'nam' : 'nữ';
-      document.getElementById('btn-google-search').href =
-        `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`kiểu tóc ${qGender} hợp với ${diagnosis.shapeName.toLowerCase()} chính diện`)}`;
+      scanned = true;
+      document.getElementById('face-box').style.display = 'flex';
+      document.getElementById('no-face-msg').style.display = 'none';
+      document.getElementById('shape-label').textContent = 'Dáng mặt: ' + SHAPE_NAMES[activeShape()];
+      document.getElementById('shape-detail').textContent = `Tỷ lệ dài/rộng: ${info.ratio.toFixed(2)}`;
 
-      await generateRealPhotoRecommendations(diagnosis.shapeId);
+      document.getElementById('placeholder').style.display = 'none';
+      document.getElementById('canvas-wrap').style.display = 'block';
+      document.getElementById('result-actions').style.display = 'flex';
+      statusEl.textContent = '';
 
-      // Show Workspace UI
-      document.getElementById('onboarding-box').style.display = 'none';
-      outputCanvas.style.display = 'block';
-      document.getElementById('stage-toolbar').style.display = 'flex';
-      document.getElementById('diagnosis-card').style.display = 'flex';
-      document.getElementById('lookbook-wrapper').style.display = 'block';
-      document.getElementById('nav-export').disabled = false;
-
-      resetFitSliders(false);
-      activeLookIdx = lookbookItems.length > 1 ? 1 : 0;
-      renderLookbookGrid();
-      refreshMainCanvas();
-
-      veil.style.display = 'none';
+      await render();
     }
 
-    // --- Add Real Hair from Google Image (`Ctrl + V` or File Upload) ---
-    async function handleDonorHairFile(file) {
-      if (!file || !file.type.startsWith('image/')) return;
-      if (!userImg) {
-        const url = URL.createObjectURL(file);
-        const img = await loadCorsImage(url);
-        await handleUserPortrait(img);
-        return;
-      }
-
-      const veil = document.getElementById('loading-veil');
-      const msg = document.getElementById('loading-msg');
-      veil.style.display = 'flex';
-      msg.textContent = 'Đang tách tóc thật từ ảnh mẫu Google & ghép lên khuôn mặt bạn...';
-
-      try {
-        const url = URL.createObjectURL(file);
-        const donorImg = await loadCorsImage(url);
-        const extracted = extractRealHairObject(donorImg);
-
-        if (!extracted) {
-          alert('Ảnh mẫu này chưa rõ khuôn mặt để căn tỷ lệ. Hãy chọn ảnh người mẫu chụp chính diện trên Google Ảnh.');
-          return;
-        }
-
-        const customNum = lookbookItems.filter(x => x.isCustomGoogle).length + 1;
-        const newItem = {
-          id: 'custom_' + Date.now(),
-          type: 'real_hair',
-          isCustomGoogle: true,
-          title: `Mẫu Google #${customNum}`,
-          reason: 'Tóc thật trích xuất từ ảnh mẫu bạn vừa dán.',
-          googleQuery: '',
-          hairObj: extracted,
-          thumbUrl: ''
-        };
-
-        const offscreen = document.createElement('canvas');
-        renderLookOntoCanvas(offscreen, newItem, { tuck: 0.88, showLines: false });
-        newItem.thumbUrl = offscreen.toDataURL('image/jpeg', 0.88);
-
-        lookbookItems.push(newItem);
-        resetFitSliders(false);
-        activeLookIdx = lookbookItems.length - 1;
-        renderLookbookGrid();
-        refreshMainCanvas();
-      } finally {
-        veil.style.display = 'none';
-      }
-    }
-
-    // --- Camera Controls ---
-    async function startCamera() {
-      stopCamera();
-      try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
-          audio: false
-        });
-        cameraVideo.srcObject = mediaStream;
-        cameraVideo.style.transform = isCamMirrored ? 'scaleX(-1)' : 'scaleX(1)';
-
-        document.getElementById('onboarding-box').style.display = 'none';
-        outputCanvas.style.display = 'none';
-        document.getElementById('stage-toolbar').style.display = 'none';
-        document.getElementById('split-divider').style.display = 'none';
-        document.getElementById('tag-before').style.display = 'none';
-        document.getElementById('tag-after').style.display = 'none';
-        document.getElementById('camera-box').style.display = 'flex';
-      } catch (err) {
-        alert('Không thể mở Camera. Vui lòng cấp quyền Camera trên trình duyệt hoặc chọn ảnh có sẵn.');
-      }
-    }
-
-    function stopCamera() {
-      if (timerHandle) {
-        clearInterval(timerHandle);
-        timerHandle = null;
-      }
-      document.getElementById('countdown-num').style.display = 'none';
-      if (mediaStream) {
-        mediaStream.getTracks().forEach(t => t.stop());
-        mediaStream = null;
-      }
-      cameraVideo.srcObject = null;
-      document.getElementById('camera-box').style.display = 'none';
-    }
-
-    async function captureCameraFrame() {
-      if (!cameraVideo.videoWidth) return;
-      const cap = document.createElement('canvas');
-      cap.width = cameraVideo.videoWidth;
-      cap.height = cameraVideo.videoHeight;
-      const c = cap.getContext('2d');
-      if (isCamMirrored) {
-        c.translate(cap.width, 0);
-        c.scale(-1, 1);
-      }
-      c.drawImage(cameraVideo, 0, 0, cap.width, cap.height);
-      stopCamera();
-      await handleUserPortrait(cap);
-    }
-
-    function startCountdown3s() {
-      if (timerHandle) return;
-      let sec = 3;
-      const numEl = document.getElementById('countdown-num');
-      numEl.textContent = sec;
-      numEl.style.display = 'block';
-      timerHandle = setInterval(() => {
-        sec--;
-        if (sec > 0) numEl.textContent = sec;
-        else {
-          clearInterval(timerHandle);
-          timerHandle = null;
-          numEl.style.display = 'none';
-          captureCameraFrame();
-        }
-      }, 1000);
-    }
-
-    // --- Direct Interactive Dragging on Photo (Hair Position & Split Divider) ---
-    let draggingMode = null; // 'hair' | 'split'
-    let dragStartX = 0, dragStartY = 0, baseOx = 0, baseOy = 0;
-
-    document.getElementById('split-divider').addEventListener('pointerdown', e => {
-      e.stopPropagation();
-      draggingMode = 'split';
-      document.getElementById('split-divider').setPointerCapture(e.pointerId);
-    });
-
-    outputCanvas.addEventListener('pointerdown', e => {
-      if (!userImg || lookbookItems[activeLookIdx]?.type === 'original') return;
-      draggingMode = 'hair';
-      outputCanvas.setPointerCapture(e.pointerId);
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
-      baseOx = parseFloat(document.getElementById('rng-ox').value);
-      baseOy = parseFloat(document.getElementById('rng-oy').value);
-    });
-
-    window.addEventListener('pointermove', e => {
-      if (!draggingMode) return;
-      const rect = outputCanvas.getBoundingClientRect();
-      if (draggingMode === 'split') {
-        const pct = Math.min(1, Math.max(0.05, (e.clientX - rect.left) / rect.width));
-        splitPosition = pct;
-        refreshMainCanvas();
-      } else if (draggingMode === 'hair') {
-        const ratio = outputCanvas.width / rect.width;
-        const nx = Math.max(-110, Math.min(110, Math.round(baseOx + (e.clientX - dragStartX) * ratio)));
-        const ny = Math.max(-110, Math.min(110, Math.round(baseOy + (e.clientY - dragStartY) * ratio)));
-        document.getElementById('rng-ox').value = nx;
-        document.getElementById('rng-oy').value = ny;
-        document.getElementById('lbl-ox').textContent = nx + ' px';
-        document.getElementById('lbl-oy').textContent = ny + ' px';
-        refreshMainCanvas();
-      }
-    });
-
-    window.addEventListener('pointerup', () => {
-      draggingMode = null;
-    });
-
-    // --- Studio Comparison Sheet Modal ---
-    function openStudioSheet() {
-      if (!userImg || lookbookItems.length === 0) return;
-      const modal = document.getElementById('sheet-modal');
-      const grid = document.getElementById('sheet-grid');
-      grid.innerHTML = '';
-
-      const offscreen = document.createElement('canvas');
-      lookbookItems.forEach((item, idx) => {
-        renderLookOntoCanvas(offscreen, item, {
-          tuck: parseFloat(document.getElementById('rng-tuck').value) / 100,
-          dyeStrength: parseFloat(document.getElementById('rng-dye').value) / 100,
-          dyeColor: currentDyeColor,
-          showLines: false
-        });
-        const freshUrl = offscreen.toDataURL('image/jpeg', 0.9);
-        item.thumbUrl = freshUrl;
-
+    function renderHairList() {
+      const list = document.getElementById('hair-list');
+      list.innerHTML = '';
+      HAIR_TEMPLATES.forEach((h, idx) => {
         const el = document.createElement('div');
-        el.className = 'sheet-card';
-        el.innerHTML = `
-          <img src="${freshUrl}" alt="${item.title}" />
-          <div class="sheet-card-body">
-            <strong style="font-size:13px;">${item.title}</strong>
-            <p style="font-size:11.5px;color:var(--ink-secondary);line-height:1.4;">${item.reason}</p>
-            <button class="btn" style="height:30px;font-size:11.5px;margin-top:4px;">Chọn kiểu này</button>
-          </div>
-        `;
-        el.querySelector('button').addEventListener('click', () => {
-          modal.style.display = 'none';
-          activeLookIdx = idx;
-          renderLookbookGrid();
-          refreshMainCanvas();
+        el.className = 'hair-item' + (idx === selectedHairIdx ? ' active' : '');
+        el.innerHTML = `<img src="${h.src}" alt="${h.name}" /><span>${h.name}</span>`;
+        el.addEventListener('click', () => {
+          selectedHairIdx = idx;
+          list.querySelectorAll('.hair-item').forEach((n, i) => n.classList.toggle('active', i === idx));
+          render();
         });
-        grid.appendChild(el);
+        list.appendChild(el);
       });
-
-      modal.style.display = 'flex';
     }
 
-    function downloadStudioSheet() {
-      if (lookbookItems.length === 0) return;
-      const cols = Math.min(3, lookbookItems.length);
-      const rows = Math.ceil(lookbookItems.length / cols);
-      const cellW = 400;
-      const cellH = 510;
-      const topH = 76;
+    // Mode switch
+    document.getElementById('tab-simple').addEventListener('click', () => {
+      document.body.classList.remove('mode-advanced');
+      document.getElementById('tab-simple').classList.add('active');
+      document.getElementById('tab-advanced').classList.remove('active');
+    });
+    document.getElementById('tab-advanced').addEventListener('click', () => {
+      document.body.classList.add('mode-advanced');
+      document.getElementById('tab-advanced').classList.add('active');
+      document.getElementById('tab-simple').classList.remove('active');
+    });
 
-      const sheet = document.createElement('canvas');
-      sheet.width = cols * cellW + 48;
-      sheet.height = rows * cellH + topH + 32;
-      const ctx = sheet.getContext('2d');
-
-      ctx.fillStyle = '#f6f5f1';
-      ctx.fillRect(0, 0, sheet.width, sheet.height);
-
-      ctx.fillStyle = '#161615';
-      ctx.font = '600 24px Georgia, serif';
-      ctx.fillText(`Atelier Coiffure — ${document.getElementById('shape-name').textContent}`, 24, 42);
-
-      ctx.fillStyle = '#5c5b57';
-      ctx.font = '13px sans-serif';
-      ctx.fillText('Đối chiếu các mẫu tóc thật phù hợp với tỷ lệ khuôn mặt', 24, 64);
-
-      const temp = document.createElement('canvas');
-      lookbookItems.forEach((item, i) => {
-        const c = i % cols;
-        const r = Math.floor(i / cols);
-        const x = 24 + c * cellW + 8;
-        const y = topH + r * cellH + 8;
-        const w = cellW - 16;
-        const imgH = cellH - 76;
-
-        renderLookOntoCanvas(temp, item, {
-          tuck: parseFloat(document.getElementById('rng-tuck').value) / 100,
-          dyeStrength: parseFloat(document.getElementById('rng-dye').value) / 100,
-          dyeColor: currentDyeColor,
-          showLines: false
-        });
-
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(x, y, w, cellH - 16);
-        ctx.drawImage(temp, x, y, w, imgH);
-
-        ctx.fillStyle = '#161615';
-        ctx.font = 'bold 14px sans-serif';
-        ctx.fillText(item.title, x + 12, y + imgH + 24);
-
-        ctx.fillStyle = '#5c5b57';
-        ctx.font = '11.5px sans-serif';
-        ctx.fillText(item.reason.slice(0, 52) + (item.reason.length > 52 ? '...' : ''), x + 12, y + imgH + 44);
-      });
-
-      const a = document.createElement('a');
-      a.download = 'atelier-hair-lookbook.png';
-      a.href = sheet.toDataURL('image/png');
-      a.click();
+    // Camera & File
+    async function openCamera() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        videoEl.srcObject = stream;
+        videoEl.style.display = 'block';
+        document.getElementById('cam-controls').style.display = 'flex';
+        document.getElementById('placeholder').style.display = 'none';
+      } catch (_) {
+        statusEl.textContent = 'Không mở được camera. Hãy chọn ảnh từ máy.';
+      }
     }
 
-    // --- Event Listeners ---
+    function closeCamera() {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        stream = null;
+      }
+      videoEl.srcObject = null;
+      videoEl.style.display = 'none';
+      document.getElementById('cam-controls').style.display = 'none';
+      if (!scanned) document.getElementById('placeholder').style.display = 'block';
+    }
+
+    document.getElementById('btn-open-cam').addEventListener('click', openCamera);
+    document.getElementById('btn-cancel-cam').addEventListener('click', closeCamera);
+    document.getElementById('btn-capture').addEventListener('click', async () => {
+      if (!videoEl.videoWidth) return;
+      const c = document.createElement('canvas');
+      c.width = videoEl.videoWidth; c.height = videoEl.videoHeight;
+      const ctx = c.getContext('2d');
+      ctx.translate(c.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(videoEl, 0, 0);
+      closeCamera();
+      await scanPortrait(c);
+    });
+
     const fileInput = document.getElementById('file-input');
-    document.getElementById('nav-upload').addEventListener('click', () => fileInput.click());
-    document.getElementById('hero-upload').addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', async e => {
+    document.getElementById('btn-pick-file').addEventListener('click', () => fileInput.click());
+    document.getElementById('btn-new-photo').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', e => {
       const f = e.target.files[0];
       if (!f) return;
-      stopCamera();
-      const img = await loadCorsImage(URL.createObjectURL(f));
-      await handleUserPortrait(img);
+      closeCamera();
+      const im = new Image();
+      im.onload = () => scanPortrait(im);
+      im.src = URL.createObjectURL(f);
     });
 
-    document.getElementById('nav-camera').addEventListener('click', startCamera);
-    document.getElementById('hero-camera').addEventListener('click', startCamera);
-    document.getElementById('btn-snap-now').addEventListener('click', captureCameraFrame);
-    document.getElementById('btn-snap-3s').addEventListener('click', startCountdown3s);
-    document.getElementById('btn-mirror-cam').addEventListener('click', () => {
-      isCamMirrored = !isCamMirrored;
-      cameraVideo.style.transform = isCamMirrored ? 'scaleX(-1)' : 'scaleX(1)';
-    });
-    document.getElementById('btn-switch-cam').addEventListener('click', () => {
-      facingMode = facingMode === 'user' ? 'environment' : 'user';
-      isCamMirrored = facingMode === 'user';
-      startCamera();
-    });
-    document.getElementById('btn-close-cam').addEventListener('click', () => {
-      stopCamera();
-      if (userImg) {
-        outputCanvas.style.display = 'block';
-        document.getElementById('stage-toolbar').style.display = 'flex';
-        updateSplitUI();
-      } else {
-        document.getElementById('onboarding-box').style.display = 'block';
+    // Shape override
+    document.getElementById('shape-select').addEventListener('change', e => {
+      selectedShapeOverride = e.target.value;
+      if (scanned) {
+        document.getElementById('shape-label').textContent = 'Dáng mặt: ' + SHAPE_NAMES[activeShape()];
+        render();
       }
     });
 
-    // Donor hair upload & Global Ctrl+V Paste
-    const donorInput = document.getElementById('donor-input');
-    document.getElementById('btn-upload-donor').addEventListener('click', () => donorInput.click());
-    donorInput.addEventListener('change', e => handleDonorHairFile(e.target.files[0]));
-
-    window.addEventListener('paste', e => {
-      const items = e.clipboardData?.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type.startsWith('image/')) {
-          handleDonorHairFile(item.getAsFile());
-          break;
-        }
-      }
-    });
-
-    // Inspector Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+    // Colors
+    document.querySelectorAll('#colors .col-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        document.querySelectorAll('#colors .col-dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        hairColor = dot.dataset.col;
+        document.getElementById('color-picker').value = hairColor;
+        render();
       });
     });
-
-    // Gender Switch
-    document.querySelectorAll('.seg-opt').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        document.querySelectorAll('.seg-opt').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedGender = btn.dataset.gender;
-        if (userImg && userLandmarks) {
-          const veil = document.getElementById('loading-veil');
-          veil.style.display = 'flex';
-          document.getElementById('loading-msg').textContent = 'Đang cập nhật bộ mẫu tóc thật...';
-          const diag = classifyFaceGeometry(userLandmarks, userImg.width, userImg.height);
-          await generateRealPhotoRecommendations(diag.shapeId);
-          activeLookIdx = lookbookItems.length > 1 ? 1 : 0;
-          renderLookbookGrid();
-          refreshMainCanvas();
-          veil.style.display = 'none';
-        }
-      });
+    document.getElementById('color-picker').addEventListener('input', e => {
+      hairColor = e.target.value;
+      render();
     });
 
-    // Toggle Proportion Lines
-    document.getElementById('btn-toggle-mesh').addEventListener('click', e => {
-      showMeasureLines = !showMeasureLines;
-      e.target.classList.toggle('active', showMeasureLines);
-      refreshMainCanvas();
-    });
-
-    // Studio Comparison Sheet
-    document.getElementById('btn-open-sheet').addEventListener('click', openStudioSheet);
-    document.getElementById('btn-close-sheet').addEventListener('click', () => {
-      document.getElementById('sheet-modal').style.display = 'none';
-    });
-    document.getElementById('btn-download-sheet').addEventListener('click', downloadStudioSheet);
-
-    // Color Swatches
-    document.querySelectorAll('.swatch').forEach(sw => {
-      sw.addEventListener('click', () => {
-        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-        sw.classList.add('active');
-        currentDyeColor = sw.dataset.color;
-        document.getElementById('custom-color').value = currentDyeColor;
-        if (parseFloat(document.getElementById('rng-dye').value) === 0) {
-          document.getElementById('rng-dye').value = 70;
-          document.getElementById('lbl-dye').textContent = '70%';
-        }
-        refreshMainCanvas();
-      });
-    });
-
-    document.getElementById('custom-color').addEventListener('input', e => {
-      currentDyeColor = e.target.value;
-      if (parseFloat(document.getElementById('rng-dye').value) === 0) {
-        document.getElementById('rng-dye').value = 70;
-        document.getElementById('lbl-dye').textContent = '70%';
-      }
-      refreshMainCanvas();
-    });
-
-    // Sliders
-    const bindings = [
-      ['rng-dye', 'lbl-dye', v => v + '%'],
-      ['rng-sx', 'lbl-sx', v => parseFloat(v).toFixed(2)],
-      ['rng-sy', 'lbl-sy', v => parseFloat(v).toFixed(2)],
-      ['rng-oy', 'lbl-oy', v => v + ' px'],
-      ['rng-ox', 'lbl-ox', v => v + ' px'],
-      ['rng-tuck', 'lbl-tuck', v => v + '%']
+    // Advanced controls
+    const sliderMap = [
+      ['s-sx', 'v-sx', v => parseFloat(v).toFixed(2)],
+      ['s-sy', 'v-sy', v => parseFloat(v).toFixed(2)],
+      ['s-ox', 'v-ox', v => `${v} px`],
+      ['s-oy', 'v-oy', v => `${v} px`],
+      ['s-hide', 'v-hide', v => `${v}%`]
     ];
-
-    bindings.forEach(([id, lbl, fmt]) => {
-      document.getElementById(id).addEventListener('input', e => {
-        document.getElementById(lbl).textContent = fmt(e.target.value);
-        refreshMainCanvas();
+    sliderMap.forEach(([sid, vid, fmt]) => {
+      document.getElementById(sid).addEventListener('input', e => {
+        document.getElementById(vid).textContent = fmt(e.target.value);
+        render();
       });
     });
 
-    function resetFitSliders(doRender = true) {
-      isFlippedHair = false;
-      splitPosition = 1.0;
-      document.getElementById('btn-flip-hair').classList.remove('active');
-      document.getElementById('rng-sx').value = 1.00;
-      document.getElementById('rng-sy').value = 1.00;
-      document.getElementById('rng-oy').value = 0;
-      document.getElementById('rng-ox').value = 0;
-      document.getElementById('rng-tuck').value = 88;
-      bindings.forEach(([id, lbl, fmt]) => {
-        document.getElementById(lbl).textContent = fmt(document.getElementById(id).value);
+    document.getElementById('btn-flip').addEventListener('click', () => {
+      flipHair = !flipHair;
+      render();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      flipHair = false;
+      document.getElementById('s-sx').value = 1;
+      document.getElementById('s-sy').value = 1;
+      document.getElementById('s-ox').value = 0;
+      document.getElementById('s-oy').value = 0;
+      document.getElementById('s-hide').value = 85;
+      sliderMap.forEach(([sid, vid, fmt]) => {
+        document.getElementById(vid).textContent = fmt(document.getElementById(sid).value);
       });
-      if (doRender) refreshMainCanvas();
-    }
-
-    document.getElementById('btn-reset-fit').addEventListener('click', () => resetFitSliders(true));
-
-    document.getElementById('btn-flip-hair').addEventListener('click', e => {
-      isFlippedHair = !isFlippedHair;
-      e.target.classList.toggle('active', isFlippedHair);
-      refreshMainCanvas();
+      render();
     });
 
-    document.getElementById('btn-center-split').addEventListener('click', () => {
-      splitPosition = splitPosition < 0.99 ? 1.0 : 0.5;
-      refreshMainCanvas();
+    // Split comparison & drag
+    document.getElementById('btn-compare').addEventListener('click', () => {
+      splitMode = !splitMode;
+      render();
     });
 
-    // Hold to view original
-    const btnHold = document.getElementById('btn-hold-orig');
-    const holdOn = () => { isHoldingOriginal = true; refreshMainCanvas(); };
-    const holdOff = () => { isHoldingOriginal = false; refreshMainCanvas(); };
-    btnHold.addEventListener('mousedown', holdOn);
-    btnHold.addEventListener('mouseup', holdOff);
-    btnHold.addEventListener('mouseleave', holdOff);
-    btnHold.addEventListener('touchstart', e => { e.preventDefault(); holdOn(); });
-    btnHold.addEventListener('touchend', holdOff);
+    let dragging = false;
+    canvasEl.addEventListener('pointerdown', e => {
+      if (!scanned) return;
+      dragging = true;
+      canvasEl.setPointerCapture(e.pointerId);
+    });
+    window.addEventListener('pointermove', e => {
+      if (!dragging || !scanned) return;
+      const rect = canvasEl.getBoundingClientRect();
+      const nx = Math.round(((e.clientX - rect.left) / rect.width - 0.5) * 140);
+      const ny = Math.round(((e.clientY - rect.top) / rect.height - 0.35) * 140);
+      const clampedX = Math.max(-80, Math.min(80, nx));
+      const clampedY = Math.max(-80, Math.min(80, ny));
+      document.getElementById('s-ox').value = clampedX;
+      document.getElementById('s-oy').value = clampedY;
+      document.getElementById('v-ox').textContent = `${clampedX} px`;
+      document.getElementById('v-oy').textContent = `${clampedY} px`;
+      render();
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
 
-    // Export High-Res Result
-    document.getElementById('nav-export').addEventListener('click', () => {
-      if (!userImg) return;
-      const out = document.createElement('canvas');
-      const item = lookbookItems[activeLookIdx] || lookbookItems[0];
-      renderLookOntoCanvas(out, item, {
-        tuck: parseFloat(document.getElementById('rng-tuck').value) / 100,
-        dyeStrength: parseFloat(document.getElementById('rng-dye').value) / 100,
-        dyeColor: currentDyeColor,
-        sx: parseFloat(document.getElementById('rng-sx').value),
-        sy: parseFloat(document.getElementById('rng-sy').value),
-        ox: parseFloat(document.getElementById('rng-ox').value),
-        oy: parseFloat(document.getElementById('rng-oy').value),
-        flipH: isFlippedHair,
-        showLines: false
-      });
-      const link = document.createElement('a');
-      link.download = `atelier-hair-${item.id}.png`;
-      link.href = out.toDataURL('image/png');
-      link.click();
+    document.getElementById('btn-download').addEventListener('click', () => {
+      if (!scanned) return;
+      const a = document.createElement('a');
+      a.download = 'hair-studio-2d.png';
+      a.href = canvasEl.toDataURL('image/png');
+      a.click();
     });
 
-    // Initialize on load
-    initMediaPipe();
+    renderHairList();
   </script>
 </body>
 </html>
